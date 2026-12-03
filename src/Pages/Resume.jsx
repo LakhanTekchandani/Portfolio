@@ -30,7 +30,7 @@ const Resume = () => {
   const features = [
     {
       icon: <FaSearch />,
-      color: '#a855f7',
+      color: '#BFFF00',
       title: 'ATS Friendly',
       desc: 'Optimized for Applicant Tracking Systems',
     },

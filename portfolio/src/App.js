@@ -7,30 +7,23 @@ import Contact from './Pages/Contact';
 import Projects from './Pages/Projects';
 import Resume from './Pages/Resume';
 import Footer from './Components/Footer';
-import Lightfall from "./Components/Lightfall";
+import Halcyon from "./Components/Halcyon";
 import ScrollToTop from "./Components/ScrollToTop";
 
+
+const ACID_LIME_COLORS = ["#050604", "#101804", "#365900", "#BFFF00"];
 
 function App() {
   return (
    <>
    <div className="bg-wrapper">
-    <Lightfall
-      colors={['#33b2a1','#ffffff','#e75106']}
-      backgroundColor="#0b1515"
-      speed={0.5}
-      streakCount={2}
-      streakWidth={1}
-      streakLength={1}
-      glow={1}
-      density={0.6}
-      twinkle={1}
-      zoom={3}
-      backgroundGlow={0.5}
-      opacity={1}
-      mouseInteraction
-      mouseStrength={0.5}
-      mouseRadius={1}
+    <Halcyon
+      preset="Acid Lime"
+      colors={ACID_LIME_COLORS}
+      speed={1}
+      scale={1.6}
+      warp={2.2}
+      grain={0.035}
     />
   </div>
    <BrowserRouter>
