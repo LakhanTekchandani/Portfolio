@@ -33,23 +33,8 @@
   .project-card { width: 100%; }
   .section2,.section3,.section4 { padding-inline: 20px; }
 }
-/* Fractured, diagonal masks inspired by the hero's rock facets.
-   Applied only below the fold, once per route, and independent of existing transforms. */
-.rock-reveal { --rock-delay: 0ms; }
-.rock-reveal.rock-heading:not(.rock-revealed) { clip-path: polygon(0 100%, 25% 100%, 52% 100%, 76% 100%, 100% 100%, 100% 100%, 0 100%); }
-.rock-reveal.rock-panel:not(.rock-revealed) { opacity: .15; clip-path: polygon(0 17%, 30% 8%, 64% 20%, 100% 0, 100% 70%, 73% 85%, 40% 75%, 0 100%); }
-.rock-reveal.rock-heading.rock-revealed { animation: basalt-heading .7s cubic-bezier(.22,.8,.24,1) both; animation-delay: var(--rock-delay); }
-.rock-reveal.rock-panel.rock-revealed { animation: basalt-panel .85s cubic-bezier(.22,.8,.24,1) both; animation-delay: var(--rock-delay); }
-@keyframes basalt-heading {
-  from { clip-path: polygon(0 100%,25% 100%,52% 100%,76% 100%,100% 100%,100% 100%,0 100%); }
-  55% { clip-path: polygon(0 24%,25% 0,52% 32%,76% 5%,100% 20%,100% 100%,0 100%); }
-  to { clip-path: polygon(0 0,25% 0,52% 0,76% 0,100% 0,100% 100%,0 100%); }
-}
-@keyframes basalt-panel {
-  from { opacity: .15; clip-path: polygon(0 17%,30% 8%,64% 20%,100% 0,100% 70%,73% 85%,40% 75%,0 100%); }
-  to { opacity: 1; clip-path: polygon(0 0,30% 0,64% 0,100% 0,100% 100%,73% 100%,40% 100%,0 100%); }
-}
-.rock-revealed:focus-within,.rock-reveal:focus-within { animation: none; clip-path: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .rock-reveal,.rock-reveal.rock-revealed { animation: none !important; clip-path: none !important; opacity: 1 !important; }
+
+/* Never clip section headings or apply an invisible scroll state. */
+.heading2,.text2,.tech,.tagline,.pro-head,.about-section-title,.about-title,.contact-title,.resume-title,.resume-download-title {
+  clip-path: none; visibility: visible;
 }

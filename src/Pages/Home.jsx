@@ -78,21 +78,21 @@ const Home = () => {
         </div>
       </section>
       <div className='section2'>
-        <motion.h1 className='heading2'initial={{ opacity: 0, y: 50 }}
+        <motion.h1 className='heading2'initial={false}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{
       duration: 0.5,
       delay: index * 0.15,
     }}>Some Featured Work</motion.h1>
-        <motion.p className='text2'initial={{ opacity: 0, y: 50 }}
+        <motion.p className='text2'initial={false}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{
       duration: 0.5,
       delay: index * 0.15,
     }}>Things <i>I've Built</i></motion.p>
-        <motion.p className='description2'initial={{ opacity: 0, y: 50 }}
+        <motion.p className='description2'initial={false}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{
@@ -100,7 +100,7 @@ const Home = () => {
       delay: index * 0.15,
     }}>A collection of project where I solve real problems <br /> with clean code and thoughtful design. </motion.p>
         <motion.div className="projects-grid"
-        initial={{ opacity: 0, y: 50 }}
+        initial={false}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{
@@ -114,7 +114,7 @@ const Home = () => {
             />
           ))}
         </motion.div>
-        <motion.div className='projects' initial={{ opacity: 0, y: 50 }}
+        <motion.div className='projects' initial={false}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{
@@ -125,8 +125,8 @@ const Home = () => {
         </motion.div>
       </div>
       <div className='section3'>
-        <motion.h1 initial={{opacity: 0, y: 50 }} whileInView={{opacity: 1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='tech'>Tech Stack</motion.h1>
-        <motion.p className='des-3'initial={{ opacity: 0, y: 50 }}
+        <motion.h1 initial={false} whileInView={{opacity: 1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='tech'>Tech Stack</motion.h1>
+        <motion.p className='des-3'initial={false}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{
@@ -134,7 +134,7 @@ const Home = () => {
       delay: 0.15,
     }}>The tools and technologies I use to <br /> build amazing applications</motion.p>
         <div className='marquee-wrapper'>
-          <motion.div className='marquee1' initial={{ opacity: 0, y: 50 }}
+          <motion.div className='marquee1' initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: 0.15 }}>
@@ -146,7 +146,7 @@ const Home = () => {
                 <FaReact style={{ color: "#61DAFB" }} />
                 <FaNodeJs style={{ color: "#339933" }} />
                 <FaGitAlt style={{ color: "#F05032" }} />
-                <FaGithub style={{ color: "white" }}/>
+                <FaGithub style={{ color: "#111111" }}/>
               </div>
               <div className='marquee-track'>
                 <FaHtml5 style={{ color: "#E34F26" }} />
@@ -155,11 +155,11 @@ const Home = () => {
                 <FaReact style={{ color: "#61DAFB" }} />
                 <FaNodeJs style={{ color: "#339933" }} />
                 <FaGitAlt style={{ color: "#F05032" }} />
-                <FaGithub style={{ color: "white" }}/>
+                <FaGithub style={{ color: "#111111" }}/>
               </div>
             </div>
           </motion.div>
-          <motion.div className='marquee2' initial={{ opacity: 0, y: 50 }}
+          <motion.div className='marquee2' initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: 0.15 }}>
@@ -186,7 +186,7 @@ const Home = () => {
           </motion.div>
         </div>
       </div>
-      <motion.div initial={{opacity: 0, y: 50 }} whileInView={{opacity: 1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='section4'>
+      <motion.div initial={false} whileInView={{opacity: 1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='section4'>
                         <div className='inner-box'>
                           <h1 className='tagline'>Let's Turn Your Ideas Into Reality.</h1>
                         <p className='des-2'>Have an idea, a project or an opportunity? <br /> I'm always open to building meaningful digital experiences.</p>

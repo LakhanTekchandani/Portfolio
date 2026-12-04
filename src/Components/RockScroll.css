@@ -1,0 +1,14 @@
+/* Scroll-linked decorative basalt fragments. Content remains readable at all times. */
+.rock-scroll-target { translate: 0 var(--rock-offset, 0px); }
+.rock-scroll-decoration { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .2s; --rock-progress: 0; --rock-travel: 0px; }
+.rock-scroll-decoration[data-active="true"] { opacity: 1; }
+.rock-scroll-progress { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #3FFF00; transform-origin: left; transform: scaleX(var(--rock-progress)); }
+.rock-scroll-shard { position: absolute; width: clamp(22px, 3.5vw, 54px); height: auto; opacity: .72; filter: drop-shadow(0 4px 5px #0002); will-change: transform; }
+.shard-0 { left: 1.2%; top: 18%; transform: translateY(calc(var(--rock-progress) * 62vh)) rotate(calc(var(--rock-progress) * 330deg)); }
+.shard-1 { right: 1.5%; top: 70%; width: 32px; transform: translateY(calc(var(--rock-progress) * -52vh)) rotate(calc(var(--rock-progress) * -450deg)); }
+.shard-2 { left: 3.5%; top: 65%; width: 19px; transform: translateY(calc(var(--rock-progress) * -48vh)) rotate(calc(var(--rock-progress) * 600deg)); }
+.shard-3 { right: 3%; top: 24%; width: 24px; transform: translateY(calc(var(--rock-progress) * 55vh)) rotate(calc(var(--rock-progress) * 540deg)); }
+.shard-4 { left: .5%; top: 42%; width: 13px; transform: translateY(calc(var(--rock-progress) * 35vh)) rotate(calc(var(--rock-progress) * -720deg)); }
+.shard-5 { right: .6%; top: 42%; width: 16px; transform: translateY(calc(var(--rock-progress) * -30vh)) rotate(calc(var(--rock-progress) * 540deg)); }
+@media (max-width: 700px) { .rock-scroll-shard { opacity: .35; width: 14px; } .shard-2,.shard-3,.shard-4,.shard-5 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rock-scroll-decoration { display: none; } .rock-scroll-target { translate: none; } }
