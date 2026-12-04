@@ -1,9 +1,0 @@
-/* Keep the animated dome beneath the readable footer content. */
-.foot-main.particle-footer{position:relative;isolation:isolate;overflow:hidden;background:#fff}
-.footer-particle-flow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.92;mask-image:linear-gradient(to bottom,transparent 0%,transparent 46%,rgba(0,0,0,.18) 61%,#000 88%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 46%,rgba(0,0,0,.18) 61%,#000 88%)}
-.footer-particle-flow canvas{display:block;width:100%;height:100%;pointer-events:none}
-.particle-footer>.foot-sec,.particle-footer>.copy-right{position:relative;z-index:1}
-.particle-footer>.foot-sec>div{background:none}
-.particle-footer>.copy-right>div{background:radial-gradient(ellipse at center,#fff 0%,rgba(255,255,255,.9) 60%,transparent 100%)}
-.particle-footer .copy-text{text-shadow:0 0 3px #fff,0 0 6px #fff}
-@media(max-width:700px){.footer-particle-flow{opacity:.75}}

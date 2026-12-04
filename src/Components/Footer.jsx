@@ -2,15 +2,13 @@ import React from 'react'
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
-import FooterParticleFlow from "./FooterParticleFlow";
 
 const Footer = () => {
     return (
         
         
         
-        <motion.div initial={false} whileInView={{opacity:1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='foot-main particle-footer'>
-           <FooterParticleFlow />
+        <motion.div initial={false} whileInView={{opacity:1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='foot-main'>
            <div  className='foot-sec'>
              <div className='first-cont'>
                 <h1 className='foot-name'>Lakhan</h1>
