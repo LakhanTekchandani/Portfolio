@@ -8,25 +8,13 @@ import Contact from './Pages/Contact';
 import Projects from './Pages/Projects';
 import Resume from './Pages/Resume';
 import Footer from './Components/Footer';
-import Halcyon from "./Components/Halcyon";
 import ScrollToTop from "./Components/ScrollToTop";
 
 
-const ACID_LIME_COLORS = ["#050604", "#101804", "#365900", "#BFFF00"];
 
 function App() {
   return (
    <>
-   <div className="bg-wrapper">
-    <Halcyon
-      preset="Acid Lime"
-      colors={ACID_LIME_COLORS}
-      speed={1}
-      scale={1.6}
-      warp={2.2}
-      grain={0.035}
-    />
-  </div>
    <BrowserRouter>
    <ScrollToTop />
    <Routes>

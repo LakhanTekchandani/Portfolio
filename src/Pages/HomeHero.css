@@ -1,0 +1,98 @@
+/* Homepage hero only — layout based on the supplied wireframe. */
+.portfolio-hero {
+  background: #fff;
+  color: #111;
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  padding: clamp(110px, 14vh, 160px) clamp(24px, 5vw, 88px) clamp(40px, 7vh, 80px);
+  isolation: isolate;
+}
+.portfolio-hero-grid {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, .85fr);
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 36px);
+  min-height: 540px;
+}
+.portfolio-hero-intro {
+  align-self: start;
+  padding-top: clamp(24px, 7vh, 90px);
+  position: relative;
+  z-index: 2;
+}
+.portfolio-hero-intro h1 {
+  font-family: "Cabinet", sans-serif;
+  font-size: clamp(2rem, 3.5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  color: #111;
+}
+.portfolio-hero-build {
+  font-family: "Cabinet", sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 3.8rem);
+  line-height: 1.12;
+  font-weight: 600;
+  margin-top: 14px;
+}
+.portfolio-hero-roles {
+  min-height: 2.7em;
+  overflow: hidden;
+  font-family: "Cabinet", sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 3.2rem);
+  line-height: 1.12;
+  font-weight: 700;
+  color: #365900;
+  margin-top: 6px;
+}
+.portfolio-hero-stone {
+  min-width: 0;
+  min-height: 460px;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+.portfolio-hero-actions {
+  align-self: end;
+  position: relative;
+  z-index: 2;
+  color: #171717;
+}
+.portfolio-hero-actions > p {
+  font-size: clamp(.95rem, 1.2vw, 1.2rem);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.portfolio-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.portfolio-hero-buttons .button1,
+.portfolio-hero-buttons .button2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .95rem;
+  padding: .85rem 1.2rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.portfolio-hero-buttons .button1 { background: #111; color: #fff; }
+@media (max-width: 1000px) {
+  .portfolio-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .portfolio-hero-stone { grid-column: 2; grid-row: 1 / span 2; min-height: 320px; }
+  .portfolio-hero-actions { grid-column: 1; align-self: end; }
+}
+@media (max-width: 640px) {
+  .portfolio-hero { padding: 100px 24px 40px; min-height: auto; }
+  .portfolio-hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 20px; }
+  .portfolio-hero-intro { padding-top: 8px; }
+  .portfolio-hero-stone { grid-column: 1; grid-row: auto; min-height: 240px; max-height: 360px; aspect-ratio: 1; }
+  .portfolio-hero-actions { grid-column: 1; }
+}
