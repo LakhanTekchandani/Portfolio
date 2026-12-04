@@ -1,54 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
-import { motion } from 'framer-motion';
-import { FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedin } from 'react-icons/fa';
-import emailjs from "@emailjs/browser";
+import { FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaGithub, FaLinkedin, FaCopy } from 'react-icons/fa';
+import emailjs from '@emailjs/browser';
+import './CareerPages.css';
 
-
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: new URLSearchParams(window.location.search).get('project') ? 'I would like to discuss a '+new URLSearchParams(window.location.search).get('project')+'. ' : ''
-  });
-  
-  const [status, setStatus] = useState({ type: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
-  };
-
-  const validateForm = () => {
-    if (!formData.name || !formData.email || !formData.subject || !formData.message) {
-      setStatus({ type: 'error', message: 'Please fill in all fields.' });
-      return false;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setStatus({ type: 'error', message: 'Please enter a valid email address.' });
-      return false;
-    }
-    return true;
-  };
-
- const handleSubmit = async (e) => {
+const email='lakhantekchandani400@gmail.com';
+const topics=['Project inquiry','Collaboration','Job opportunity','Just saying hello'];
+const initialForm=()=>{const project=new URLSearchParams(window.location.search).get('project');return {name:'',email:'',subject:project?'Project inquiry':'',message:project?'I would like to discuss a '+project+'. ':''};};
+export default function Contact(){
+  const [formData,setFormData]=useState(initialForm);
+  const [status,setStatus]=useState({type:'',message:''});
+  const [isSubmitting,setIsSubmitting]=useState(false);
+  const [copyStatus,setCopyStatus]=useState('');
+  const busy=useRef(false);
+  const handleInputChange=e=>{const {name,value}=e.target;setFormData(f=>({...f,[name]:value}));};
+  const handleSubmit=async e=>{
     e.preventDefault();
-
-    setStatus({ type: "", message: "" });
-
-    if (!validateForm()) return;
-
-    setIsSubmitting(true);
-
-    try {
-
+    if(busy.current)return;
+    if(Object.values(formData).some(v=>!v.trim())){setStatus({type:'error',message:'Please fill in all fields.'});return;}
+    setStatus({type:'',message:''});busy.current=true;setIsSubmitting(true);
+    try{
         await emailjs.send(
     "service_8nl9mzh",
     "template_sfc6mgo",
@@ -61,236 +33,36 @@ const Contact = () => {
     "cHx8PhAXuUkkiXLin"
 );
 
-        setStatus({
-            type: "success",
-            message: "Message sent successfully!"
-        });
 
-        setFormData({
-            name:"",
-            email:"",
-            subject:"",
-            message:""
-        });
-
-    } catch (error) {
-        console.error(error); 
-        setStatus({
-            type:"error",
-            message:"Something went wrong. Please try again."
-        });
-
-    } finally {
-
-        setIsSubmitting(false);
-
-    }
-};
-
-  // Animations configuration
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
+      setStatus({type:'success',message:'Message sent successfully!'});
+      setFormData({name:'',email:'',subject:'',message:''});
+    }catch(error){console.error(error);setStatus({type:'error',message:'Something went wrong. Please try again.'});}
+    finally{busy.current=false;setIsSubmitting(false);}
   };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' }
-    }
-  };
-
-  return (
-    <>
-      <Navbar />
-      <div className="contact-page-container">
-        {/* Header Section */}
-        <motion.div 
-          className="contact-header"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="contact-subtitle">Let's Get In Touch</p>
-          <h1 className="contact-title">
-            Have a <span className="highlight">Project</span> in Mind?
-          </h1>
-          <p className="contact-description">
-            I'm always open to discussing new opportunities, collaborations or just a friendly hello.
-          </p>
-        </motion.div>
-
-        {/* Glowing border separator */}
-        <motion.div 
-          className="contact-separator"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1, ease: 'easeInOut' }}
-        />
-
-        {/* Content Section */}
-        <motion.div 
-          className="contact-grid"
-          variants={containerVariants}
-          initial={false}
-          animate="visible"
-        >
-          {/* Send Me a Message Card */}
-          <motion.div className="contact-card" variants={itemVariants}>
-            <h2 className="card-title">Send Me a Message</h2>
-            <form onSubmit={handleSubmit} className="contact-form">
-              <div className="form-group">
-                <label htmlFor="name">Your Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  placeholder="Enter your name"
-                  className="form-control"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="email">Your Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder="Enter your email"
-                  className="form-control"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="subject">Subject</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  placeholder="What is this regarding?"
-                  className="form-control"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder="Write your message here..."
-                  className="form-control"
-                  required
-                />
-              </div>
-
-              <button 
-                type="submit" 
-                disabled={isSubmitting} 
-                className="submit-btn"
-              >
-                {isSubmitting ? 'Sending...' : 'Send Message →'}
-              </button>
-
-              {status.message && (
-                <div className={`form-status ${status.type}`}>
-                  {status.message}
-                </div>
-              )}
-            </form>
-          </motion.div>
-
-          {/* Contact Information Card */}
-          <motion.div className="contact-card" variants={itemVariants}>
-            <h2 className="card-title">Contact Information</h2>
-            
-            <div className="info-list">
-              <div className="info-item">
-                <div className="info-icon-box">
-                  <FaEnvelope />
-                </div>
-                <div className="info-text-box">
-                  <span className="info-label">Email</span>
-                  <a href="mailto:lakhantekchandani400@gmail.com" className="info-value">
-                    lakhantekchandani400@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="info-item">
-                <div className="info-icon-box">
-                  <FaMapMarkerAlt />
-                </div>
-                <div className="info-text-box">
-                  <span className="info-label">Location</span>
-                  <span className="info-value">India</span>
-                </div>
-              </div>
-
-              <div className="info-item">
-                <div className="info-icon-box">
-                  <FaPaperPlane />
-                </div>
-                <div className="info-text-box">
-                  <span className="info-label">Response Time</span>
-                  <span className="info-value">I usually reply within 24 hours</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="social-container">
-              <h3 className="social-title">Connect With Me</h3>
-              <div className="social-icons-row">
-                <a 
-                  href="https://github.com/LakhanTekchandani/" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="social-circle-link"
-                  aria-label="GitHub"
-                >
-                  <FaGithub />
-                </a>
-                <a 
-                  href="https://www.linkedin.com/in/lakhan-tekchandani-8b8558343/" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="social-circle-link"
-                  aria-label="LinkedIn"
-                >
-                  <FaLinkedin />
-                </a>
-                <a 
-                  href="mailto:lakhantekchandani400@gmail.com" 
-                  className="social-circle-link"
-                  aria-label="Email"
-                >
-                  <FaEnvelope />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
-      <Footer />
-    </>
-  );
-};
-
-export default Contact;
+  const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopyStatus('Email copied');}catch{setCopyStatus('Could not copy. Select the email address manually.');}};
+  const fields=[['name','Your name','text','Enter your name'],['email','Your email','email','you@example.com'],['subject','Subject','text','What is this regarding?']];
+  const completed=Object.values(formData).filter(v=>v.trim()).length;
+  return <><Navbar/><main className="career-page">
+    <header className="career-header"><div><span className="career-kicker">02 / CONTACT</span><h1>Let's build<span>.</span></h1><p>I'm open to discussing new opportunities, collaborations or just a friendly hello.</p></div><a className="career-secondary" href={'mailto:'+email}><FaEnvelope/> Email me directly</a></header>
+    <div className="career-contact-grid">
+      <section className="career-form-panel">
+        <div className="career-form-head"><div><span className="career-kicker">START A CONVERSATION</span><h2>Send a message</h2></div><span className="career-progress-label">{completed}/4 fields</span></div>
+        <div className="career-form-progress" aria-hidden="true"><div style={{width:completed*25+'%'}}/></div>
+        <form onSubmit={handleSubmit} className="career-form">
+          <fieldset disabled={isSubmitting}><legend>What brings you here?</legend><div className="career-topics">{topics.map(t=><button type="button" key={t} aria-pressed={formData.subject===t} onClick={()=>setFormData(f=>({...f,subject:t}))}>{t}</button>)}</div>
+          <div className="career-fields">{fields.map(([name,label,type,placeholder])=><div key={name} className={'career-field career-field-'+name}><label htmlFor={'career-'+name}>{label}</label><input id={'career-'+name} name={name} type={type} placeholder={placeholder} autoComplete={name==='name'?'name':name==='email'?'email':'off'} value={formData[name]} onChange={handleInputChange} required/></div>)}
+          <div className="career-field career-field-message"><label htmlFor="career-message">Message <small>{formData.message.length} characters</small></label><textarea id="career-message" name="message" rows={5} value={formData.message} onChange={handleInputChange} placeholder="Tell me about your idea..." required/></div></div>
+          <button className="career-primary submit-btn" type="submit" disabled={isSubmitting}><FaPaperPlane/> {isSubmitting?'Sending...':'Send message'} <span aria-hidden="true">↗</span></button></fieldset>
+          {status.message&&<p role={status.type==='error'?'alert':'status'} className={'career-status '+status.type}>{status.message}</p>}
+        </form>
+      </section>
+      <aside className="career-connect">
+        <span className="career-kicker">CONNECT DIRECTLY</span><h2>Other ways to reach me.</h2><p>Choose whichever channel works best for you.</p>
+        <div className="career-info"><FaEnvelope/><div><small>Email address</small><a href={'mailto:'+email}>{email}</a><button type="button" className="career-copy" onClick={copyEmail}><FaCopy/> Copy email</button><span role="status" className="career-copy-status">{copyStatus}</span></div></div>
+        <div className="career-info"><FaMapMarkerAlt/><div><small>Location</small><strong>India</strong></div></div>
+        <div className="career-info"><FaPaperPlane/><div><small>Response time</small><strong>I usually reply within 24 hours</strong></div></div>
+        <div className="career-socials"><a href="https://github.com/LakhanTekchandani/" target="_blank" rel="noopener noreferrer"><FaGithub/> GitHub ↗</a><a href="https://www.linkedin.com/in/lakhan-tekchandani-8b8558343/" target="_blank" rel="noopener noreferrer"><FaLinkedin/> LinkedIn ↗</a></div>
+      </aside>
+    </div>
+  </main><Footer/></>;
+}
