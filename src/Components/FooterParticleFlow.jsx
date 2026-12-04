@@ -27,7 +27,7 @@ void main(){
   vec2 away=delta/(d+.08);
   clip.xy+=away*influence*.24*clip.w;
   gl_Position=clip;
-  gl_PointSize=clamp(aSize*uDpr*(8.8/max(2.0,-mv.z))*(1.0+influence*.65)*1.45,2.8*uDpr,8.5*uDpr);
+  gl_PointSize=clamp(aSize*uDpr*(8.8/max(2.0,-mv.z))*(1.0+influence*.65)*1.16,2.24*uDpr,6.8*uDpr);
   vAlpha=(.62+.38*aSeed)*(.84+.16*sin(uTime*1.15+phase)*sin(uTime*1.15+phase));
 }
 `;
@@ -59,7 +59,7 @@ export default function FooterParticleFlow(){
     const camera=new THREE.PerspectiveCamera(42,1,.1,50);
     camera.position.set(0,0,7.6);
     const geometry=new THREE.BufferGeometry();
-    const count=media.matches?3200:12000;
+    const count=media.matches?1600:6000;
     const positions=new Float32Array(count*3);
     const seeds=new Float32Array(count);
     const sizes=new Float32Array(count);
@@ -96,8 +96,8 @@ export default function FooterParticleFlow(){
       camera.updateProjectionMatrix();
       // Fit dome to the full footer width and keep its crest below the top edge.
       const halfHeight=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;
-      dome.scale.set(Math.max(.6,halfHeight*camera.aspect/3.5*1.04),halfHeight/2.15*1.65,1);
-      dome.position.y=-halfHeight*.12;
+      dome.scale.set(Math.max(.6,halfHeight*camera.aspect/3.5*1.04),halfHeight/2.15*1.0725,1);
+      dome.position.y=-halfHeight*.75;
       renderer.render(scene,camera);
     }
     function tick(now){
