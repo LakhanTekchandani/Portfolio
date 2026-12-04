@@ -81,7 +81,7 @@ export default function PortfolioVenom() {
       style={{ left: target.x - width / 2, top: target.y - height / 2, width, height }}>
       <VenomButton label="" size={Math.max(24, Math.round(target.height))} background="transparent"
         gooColor="#101804" cursor="native" autoplay={false} strands={4} reach={75}
-        advanced={{ sense: 105, release: 115, shine: '#BFFF00', shadow: 0, gloveScale: 100, spikes: 65 }}
+        advanced={{ sense: 105, release: 115, shine: '#3FFF00', shadow: 0, gloveScale: 100, spikes: 65 }}
         font={{ width: target.width, padding: 0, minWidth: 0, maxWidth: 'none' }}
         style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }} />
     </div>

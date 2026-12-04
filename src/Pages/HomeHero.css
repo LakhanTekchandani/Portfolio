@@ -46,7 +46,10 @@
   font-size: clamp(1.5rem, 2.6vw, 3.2rem);
   line-height: 1.12;
   font-weight: 700;
-  color: #365900;
+  color: #111;
+  text-decoration: underline;
+  text-decoration-color: #3FFF00;
+  text-underline-offset: .15em;
   margin-top: 6px;
 }
 .portfolio-hero-stone {
