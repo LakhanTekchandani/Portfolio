@@ -64,7 +64,7 @@ const Resume = () => {
           <motion.div
             className="resume-hero-inner"
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             animate="show"
           >
             <span className="resume-label">MY RESUME</span>
@@ -81,7 +81,7 @@ const Resume = () => {
                   key={i}
                   className="resume-stat-pill"
                   variants={fadeUp}
-                  initial="hidden"
+                  initial={false}
                   animate="show"
                   custom={i * 0.15 + 0.4}
                 >
@@ -103,7 +103,7 @@ const Resume = () => {
           <motion.div
             className="resume-preview-card"
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             whileInView="show"
             viewport={{ once: true, amount: 0.15 }}
             custom={0}
@@ -125,7 +125,7 @@ const Resume = () => {
           <motion.div
             className="resume-download-panel"
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             whileInView="show"
             viewport={{ once: true, amount: 0.15 }}
             custom={0.2}
@@ -150,7 +150,7 @@ const Resume = () => {
                   key={i}
                   className="resume-feature-item"
                   variants={fadeUp}
-                  initial="hidden"
+                  initial={false}
                   whileInView="show"
                   viewport={{ once: true, amount: 0.1 }}
                   custom={i * 0.1 + 0.3}

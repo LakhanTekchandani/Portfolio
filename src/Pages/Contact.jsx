@@ -114,7 +114,7 @@ const Contact = () => {
         {/* Header Section */}
         <motion.div 
           className="contact-header"
-          initial={{ opacity: 0, y: -20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
@@ -139,7 +139,7 @@ const Contact = () => {
         <motion.div 
           className="contact-grid"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           {/* Send Me a Message Card */}

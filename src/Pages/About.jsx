@@ -101,7 +101,7 @@ const About = () => {
           <motion.div
             className='about-hero-left'
             variants={fadeUp}
-            initial='hidden'
+            initial={false}
             animate='show'
           >
             <p className='about-label'>ABOUT ME</p>
@@ -126,7 +126,7 @@ const About = () => {
                   key={i}
                   className='about-stat-card'
                   variants={fadeUp}
-                  initial='hidden'
+                  initial={false}
                   animate='show'
                   custom={i * 0.2 + 0.4}
                 >
@@ -140,7 +140,7 @@ const About = () => {
 
           <motion.div
             className='about-hero-right'
-            initial={{ opacity: 0, x: 60 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
           >
@@ -162,7 +162,7 @@ const About = () => {
           <motion.div
             className='about-section-header'
             variants={fadeUp}
-            initial='hidden'
+            initial={false}
             whileInView='show'
             viewport={{ once: true, amount: 0.2 }}
           >
@@ -179,7 +179,7 @@ const About = () => {
                 key={i}
                 className={`about-timeline-item ${item.active ? 'active' : ''}`}
                 variants={fadeUp}
-                initial='hidden'
+                initial={false}
                 whileInView='show'
                 viewport={{ once: true, amount: 0.2 }}
                 custom={i}
@@ -200,7 +200,7 @@ const About = () => {
           <motion.div
             className='about-section-header'
             variants={fadeUp}
-            initial='hidden'
+            initial={false}
             whileInView='show'
             viewport={{ once: true, amount: 0.2 }}
           >
@@ -224,7 +224,7 @@ const About = () => {
                 key={i}
                 className='about-interest-card'
                 variants={fadeUp}
-                initial='hidden'
+                initial={false}
                 whileInView='show'
                 viewport={{ once: true, amount: 0.2 }}
                 custom={i}
@@ -242,7 +242,7 @@ const About = () => {
           <motion.div
             className='about-section-header'
             variants={fadeUp}
-            initial='hidden'
+            initial={false}
             whileInView='show'
             viewport={{ once: true, amount: 0.2 }}
           >
@@ -259,7 +259,7 @@ const About = () => {
                 key={i}
                 className='about-tech-card'
                 variants={fadeUp}
-                initial='hidden'
+                initial={false}
                 whileInView='show'
                 viewport={{ once: true, amount: 0.1 }}
                 custom={i * 0.05}

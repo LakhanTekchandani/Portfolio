@@ -5,3 +5,34 @@
 .projects-grid,.pro-sec2 { overflow: visible; }
 @media (max-width:700px) { .perspective-card-anchor { perspective: 1600px; } }
 @media (prefers-reduced-motion:reduce) { .rock-scroll-progress { display:none; } }
+
+/* BASALT B: shader-inspired light sweep, without hiding the underlying glyphs.
+   The text remains opaque even before the first scroll event. */
+.basalt-title {
+  --basalt-p: 1;
+  translate: 0 var(--basalt-y,0px);
+  text-shadow: 0 0 calc(var(--basalt-edge,0) * 12px) rgba(63,255,0,.55);
+}
+.basalt-title:not(.tagline):not(.tech) {
+  background-image: linear-gradient(112deg,transparent 30%,rgba(63,255,0,.25) 48%,rgba(63,255,0,.7) 50%,transparent 53%);
+  background-size: 240% 100%;
+  background-position: calc(var(--basalt-p,1) * 100%) 0;
+  background-repeat: no-repeat;
+}
+.basalt-title.tech,.basalt-title.tagline {
+  background: linear-gradient(112deg,#111 33%,#176b00 46%,#3FFF00 50%,#111 57%);
+  background-size: 260% 100%;
+  background-position: calc(var(--basalt-p,1) * 100%) 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.basalt-panel {
+  translate: var(--basalt-x,0px) var(--basalt-y,0px);
+  rotate: 0 1 0 var(--basalt-angle,0deg);
+}
+.basalt-panel:focus-within { translate: none; rotate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .basalt-title,.basalt-panel { translate:none; rotate:none; text-shadow:none; background-image:none; }
+  .basalt-title.tech,.basalt-title.tagline { background:none; -webkit-text-fill-color:#111; color:#111; }
+}
