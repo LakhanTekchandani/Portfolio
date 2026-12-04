@@ -27,7 +27,7 @@ void main(){
   vec2 away=delta/(d+.08);
   clip.xy+=away*influence*.24*clip.w;
   gl_Position=clip;
-  gl_PointSize=clamp(aSize*uDpr*(8.8/max(2.0,-mv.z))*(1.0+influence*.65),1.6*uDpr,6.2*uDpr);
+  gl_PointSize=clamp(aSize*uDpr*(8.8/max(2.0,-mv.z))*(1.0+influence*.65)*1.45,2.8*uDpr,8.5*uDpr);
   vAlpha=(.62+.38*aSeed)*(.84+.16*sin(uTime*1.15+phase)*sin(uTime*1.15+phase));
 }
 `;
