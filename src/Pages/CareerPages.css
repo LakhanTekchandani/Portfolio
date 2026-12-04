@@ -58,8 +58,8 @@
 .career-field input,.career-field textarea{width:100%;min-width:0;border:1px solid #ccc;border-radius:9px;background:#fafafa;color:#111;padding:12px;font-size:.9rem}
 .career-field input:focus,.career-field textarea:focus{border-color:#176b00;background:#fff}
 .career-field textarea{resize:vertical;min-height:120px}
-.career-form .career-primary{width:100%;justify-content:center}
-.career-form .career-primary span{margin-left:auto}
+.career-form .career-primary{position:relative;display:flex;width:100%;min-height:46px;padding:10px 40px;justify-content:center;align-items:center;gap:9px;font-size:.87rem;line-height:1.25}
+.career-form .career-primary span{position:absolute;right:16px;margin:0}
 .career-status{padding:12px;border-radius:8px;margin-top:15px;font-size:.87rem}
 .career-status.success{background:#efffe9;color:#176b00}
 .career-status.error{background:#fff0f0;color:#a51b1b}
