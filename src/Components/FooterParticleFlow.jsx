@@ -1,0 +1,143 @@
+import React, { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import './FooterParticleFlow.css';
+
+const vertexShader = `
+attribute float aSeed;
+attribute float aSize;
+uniform float uTime;
+uniform float uDpr;
+uniform vec2 uPointer;
+uniform float uHover;
+uniform vec2 uViewport;
+varying float vAlpha;
+void main(){
+  vec3 p=position;
+  float phase=aSeed*6.2831853;
+  p.y+=sin(p.x*3.8+uTime*.85+phase)*.055;
+  p.z+=cos(p.y*5.0+uTime*.6+phase)*.045;
+  vec4 mv=modelViewMatrix*vec4(p,1.0);
+  vec4 clip=projectionMatrix*mv;
+  vec2 ndc=clip.xy/clip.w;
+  vec2 delta=(ndc-uPointer)*vec2(uViewport.x/max(uViewport.y,1.0),1.0);
+  float d=length(delta);
+  float influence=exp(-d*d*7.0)*uHover;
+  vec2 away=delta/(d+.08);
+  clip.xy+=away*influence*.13*clip.w;
+  gl_Position=clip;
+  gl_PointSize=clamp(aSize*uDpr*(7.5/max(2.0,-mv.z))*(1.0+influence*.7),1.0,5.0*uDpr);
+  vAlpha=(.20+.62*aSeed)*(.65+.35*sin(uTime*.75+phase)*sin(uTime*.75+phase));
+}
+`;
+const fragmentShader = `
+varying float vAlpha;
+void main(){
+  float r=length(gl_PointCoord-vec2(.5));
+  float edge=1.0-smoothstep(.30,.5,r);
+  gl_FragColor=vec4(0.2470588,1.0,0.0,edge*vAlpha);
+}
+`;
+
+export default function FooterParticleFlow(){
+  const hostRef=useRef(null);
+  useEffect(()=>{
+    const host=hostRef.current;
+    const footer=host?.parentElement;
+    if(!host||!footer)return;
+    const media=window.matchMedia('(max-width:700px), (pointer:coarse)');
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
+    let renderer;
+    try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power'});}
+    catch{return;} // White footer remains usable without WebGL.
+    renderer.setClearColor(0xffffff,0);
+    host.appendChild(renderer.domElement);
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(42,1,.1,50);
+    camera.position.set(0,0,7.6);
+    const geometry=new THREE.BufferGeometry();
+    const count=media.matches?2300:10000;
+    const positions=new Float32Array(count*3);
+    const seeds=new Float32Array(count);
+    const sizes=new Float32Array(count);
+    // Uniformly sample the upper hemisphere, rather than a flat ring.
+    for(let i=0;i<count;i++){
+      const y=Math.random();
+      const phi=Math.random()*Math.PI*2;
+      const radial=Math.sqrt(1-y*y);
+      positions[i*3]=Math.cos(phi)*radial*3.5;
+      positions[i*3+1]=y*2.15-1.18;
+      positions[i*3+2]=Math.sin(phi)*radial*1.8;
+      seeds[i]=Math.random();
+      sizes[i]=.9+Math.pow(Math.random(),2)*2.4;
+    }
+    geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+    geometry.setAttribute('aSeed',new THREE.BufferAttribute(seeds,1));
+    geometry.setAttribute('aSize',new THREE.BufferAttribute(sizes,1));
+    const uniforms={uTime:{value:0},uDpr:{value:1},uPointer:{value:new THREE.Vector2(3,3)},uHover:{value:0},uViewport:{value:new THREE.Vector2(1,1)}};
+    const material=new THREE.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:false,blending:THREE.NormalBlending});
+    const dome=new THREE.Points(geometry,material);
+    dome.frustumCulled=false;
+    scene.add(dome);
+    let visible=false,frame=0,last=0,time=0,hover=0,disposed=false;
+    const target=new THREE.Vector2(3,3);
+    function resize(){
+      if(disposed)return;
+      const w=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
+      const dpr=Math.min(window.devicePixelRatio||1,media.matches?1:1.5);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(w,height,false);
+      uniforms.uDpr.value=dpr;
+      uniforms.uViewport.value.set(w,height);
+      camera.aspect=w/height;
+      camera.updateProjectionMatrix();
+      // Fit dome to the full footer width and keep its crest below the top edge.
+      const halfHeight=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;
+      dome.scale.set(Math.max(.6,halfHeight*camera.aspect/3.5*1.04),halfHeight/2.15*1.3,1);
+      dome.position.y=-halfHeight*.29;
+      renderer.render(scene,camera);
+    }
+    function tick(now){
+      frame=0;
+      if(disposed||!visible||document.hidden||reduced.matches)return;
+      const dt=last?Math.min(.05,(now-last)/1000):0;
+      if(media.matches&&last&&now-last<30){frame=requestAnimationFrame(tick);return;}
+      last=now;time+=dt;
+      uniforms.uTime.value=time;
+      uniforms.uPointer.value.lerp(target,.12);
+      uniforms.uHover.value+=(hover-uniforms.uHover.value)*.10;
+      dome.rotation.y=Math.sin(time*.18)*.12;
+      renderer.render(scene,camera);
+      frame=requestAnimationFrame(tick);
+    }
+    function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
+    function sync(){stop();if(visible&&!document.hidden&&!reduced.matches&&!disposed)frame=requestAnimationFrame(tick);else if(visible&&!document.hidden&&!disposed)renderer.render(scene,camera);}
+    function move(e){
+      if(reduced.matches||e.pointerType==='touch')return;
+      const r=host.getBoundingClientRect();
+      target.set((e.clientX-r.left)/Math.max(1,r.width)*2-1,1-(e.clientY-r.top)/Math.max(1,r.height)*2);
+      hover=1;
+    }
+    function leave(){hover=0;}
+    const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
+    ro?.observe(host);
+    const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();}):null;
+    if(io)io.observe(host);else{visible=true;sync();}
+    footer.addEventListener('pointermove',move,{passive:true});
+    footer.addEventListener('pointerleave',leave);
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',sync);
+    reduced.addEventListener('change',sync);
+    resize();
+    return()=>{
+      disposed=true;stop();io?.disconnect();ro?.disconnect();
+      footer.removeEventListener('pointermove',move);
+      footer.removeEventListener('pointerleave',leave);
+      window.removeEventListener('resize',resize);
+      document.removeEventListener('visibilitychange',sync);
+      reduced.removeEventListener('change',sync);
+      geometry.dispose();material.dispose();renderer.dispose();
+      renderer.domElement.remove();
+    };
+  },[]);
+  return <div ref={hostRef} className="footer-particle-flow" aria-hidden="true"/>;
+}
