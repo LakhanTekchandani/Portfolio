@@ -96,3 +96,33 @@
   .portfolio-hero-stone { grid-column: 1; grid-row: auto; min-height: 240px; max-height: 360px; aspect-ratio: 1; }
   .portfolio-hero-actions { grid-column: 1; }
 }
+
+/* Keep the entire desktop hero, including its actions, inside the first viewport.
+   The stone slot must not impose an intrinsic height on the grid. */
+@media (min-width: 1001px) {
+  .portfolio-hero {
+    min-height: 100svh;
+    height: auto;
+    padding-top: clamp(96px, 13vh, 140px);
+    padding-bottom: clamp(28px, 6vh, 64px);
+  }
+  .portfolio-hero-grid {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    height: max(440px, calc(100svh - clamp(96px, 13vh, 140px) - clamp(28px, 6vh, 64px)));
+  }
+  .portfolio-hero-stone {
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .portfolio-hero-actions {
+    padding-bottom: clamp(16px, 4vh, 48px);
+  }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .portfolio-hero-grid { min-height: 0; }
+  .portfolio-hero-stone { min-height: 0; max-height: 60svh; }
+  .portfolio-hero-actions { padding-bottom: 20px; }
+}
