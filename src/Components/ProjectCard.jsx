@@ -19,6 +19,8 @@ const ProjectCard = ({ project, index = 0 }) => {
         src={project.image}
         alt={project.title}
         className="project-image"
+        loading="lazy"
+        decoding="async"
       />
 
       <div className="project-content">

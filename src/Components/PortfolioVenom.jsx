@@ -25,7 +25,7 @@ export default function PortfolioVenom() {
       setTarget(null);
     };
     const move = (e) => {
-      if (!media.matches || reduced.matches || e.pointerType === 'touch') { clear(); return; }
+      if (!media.matches || reduced.matches || document.hidden || e.pointerType === 'touch') { if (active.current) clear(); return; }
       point.current = { x: e.clientX, y: e.clientY };
       const el = e.target instanceof Element ? e.target.closest(selector) : null;
       if (el && !el.matches(':disabled') && !el.closest('[aria-hidden="true"]')) {
@@ -56,6 +56,7 @@ export default function PortfolioVenom() {
     window.addEventListener('scroll', clear, true);
     window.addEventListener('resize', clear);
     window.addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', clear);
     media.addEventListener('change', clear);
     reduced.addEventListener('change', clear);
     return () => {
@@ -65,6 +66,7 @@ export default function PortfolioVenom() {
       window.removeEventListener('scroll', clear, true);
       window.removeEventListener('resize', clear);
       window.removeEventListener('blur', clear);
+      document.removeEventListener('visibilitychange', clear);
       media.removeEventListener('change', clear);
       reduced.removeEventListener('change', clear);
     };

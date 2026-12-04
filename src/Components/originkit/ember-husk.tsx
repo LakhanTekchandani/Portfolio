@@ -1441,7 +1441,9 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
 
         const p0 = paramsRef.current
         const dprCap = p0.quality === "low" ? 1 : p0.quality === "medium" ? 1.5 : 2
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap))
+        const compactDevice = window.matchMedia("(max-width: 700px), (pointer: coarse)").matches
+        const pixelCap = (cap: number) => Math.min(window.devicePixelRatio || 1, cap, compactDevice ? 1.25 : 1.75)
+        renderer.setPixelRatio(pixelCap(dprCap))
         renderer.setClearColor(0x000000, 0)
         renderer.toneMapping = THREE.ACESFilmicToneMapping
         renderer.toneMappingExposure = 1
@@ -1988,7 +1990,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             if (lastQuality !== q.quality) {
                 lastQuality = q.quality
                 const cap = q.quality === "low" ? 1 : q.quality === "medium" ? 1.5 : 2
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap))
+                renderer.setPixelRatio(pixelCap(cap))
                 // resize() early-outs on an unchanged size, and the size
                 // has not changed — only what it is multiplied by.
                 sizeW = 0
@@ -2158,7 +2160,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             const q = paramsRef.current
             applyParams()
             const hero = scrollEnabled.current ? container.closest('.portfolio-hero') : null
-            const raw = hero && !prefersReduced ? THREE.MathUtils.clamp(-hero.getBoundingClientRect().top / Math.max(1, window.innerHeight * 0.66), 0, 1) : 0
+            const raw = hero && !prefersReduced && !compactDevice && window.innerWidth > 1000 && window.innerHeight >= 620 ? THREE.MathUtils.clamp(-hero.getBoundingClientRect().top / Math.max(1, window.innerHeight * 0.66), 0, 1) : 0
             fracture = raw * raw * (3 - 2 * raw)
             // Pull the camera back as the original slabs separate, keeping their shader and texture intact.
             camera.position.z *= 1 + fracture * 0.52
@@ -2329,10 +2331,11 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
                 renderFrame(FROZEN_TIME, 0)
                 return
             }
-            if (!onScreen) return
+            if (!onScreen || document.hidden) { last = clock.getElapsedTime(); return }
 
             const t = clock.getElapsedTime()
-            const dt = Math.min(0.1, t - last)
+            if (compactDevice && t - last < 1 / 30) return
+            const dt = Math.min(0.05, t - last)
             last = t
             renderFrame(t, dt)
         }

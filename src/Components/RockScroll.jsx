@@ -22,13 +22,25 @@ export default function RockScroll() {
       return {el, heading, index};
     });
     let raf = 0;
+    const nearby = new Set(nodes);
+    const lookup = new Map(nodes.map(node => [node.el,node]));
+    const observer = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const node = lookup.get(entry.target);
+        if (!node) return;
+        if (entry.isIntersecting) nearby.add(node);
+        else nearby.delete(node);
+      });
+      schedule();
+    }, {rootMargin: "180px 0px 180px 0px"}) : null;
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
       const narrow = window.innerWidth < 700;
       // Read all positions first, before writing any styles. Transforms are
       // on the independent translate/rotate properties, never on layout.
-      const values = nodes.map(({el,heading,index}) => {
+      if (document.hidden) return;
+      const values = Array.from(nearby).map(({el,heading,index}) => {
         const rect = el.getBoundingClientRect();
         const current = parseFloat(el.style.getPropertyValue('--basalt-y')) || 0;
         const top = rect.top - current;
@@ -47,11 +59,15 @@ export default function RockScroll() {
       });
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    nodes.forEach(({el}) => observer?.observe(el));
     window.addEventListener('scroll',schedule,{passive:true});
+    document.addEventListener('visibilitychange',schedule);
     window.addEventListener('resize',schedule);
     schedule();
     return () => {
       cancelAnimationFrame(raf);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange",schedule);
       window.removeEventListener('scroll',schedule);
       window.removeEventListener('resize',schedule);
       nodes.forEach(({el}) => {

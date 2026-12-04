@@ -38,3 +38,21 @@
 .heading2,.text2,.tech,.tagline,.pro-head,.about-section-title,.about-title,.contact-title,.resume-title,.resume-download-title {
   clip-path: none; visibility: visible;
 }
+
+/* Batch C: constrain mobile widths without breaking the desktop sticky hero. */
+html { overflow-x: clip; }
+@media (max-width:700px) {
+  .liquid-nav-wrapper { padding-inline: 12px; }
+  .contact-grid,.resume-main,.about-hero { min-width: 0; max-width: 100%; }
+  .contact-card,.resume-preview-card,.resume-download-panel,.about-profile-card { min-width: 0; max-width: 100%; }
+  .form-control { font-size: 16px; min-width: 0; }
+  .info-value,.all-links1 .link1,.copy-text { overflow-wrap: anywhere; }
+  .project-buttons a,.submit-btn,.resume-download-btn,.inner-but { min-height: 44px; }
+  .inner-box { width: 100%; max-width: 100%; }
+  .resume-pdf-wrapper,.resume-preview { max-width: 100%; }
+  .marquee1,.marquee2 { max-width: 100%; }
+  .foot-sec { gap: 24px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .marquee-track,.marquee-track2,.marquee-inner,.marquee-inner2 { animation-play-state: paused !important; }
+}

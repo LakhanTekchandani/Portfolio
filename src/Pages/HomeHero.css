@@ -151,3 +151,14 @@
   .portfolio-hero { min-height: 164svh; display: block; }
   .portfolio-hero-grid { position: sticky; top: clamp(96px, 13vh, 140px); }
 }
+
+@media (max-width:640px) {
+  .portfolio-hero { padding: 94px 20px 36px; }
+  .portfolio-hero-grid { gap: 10px; }
+  .portfolio-hero-intro h1 { font-size: clamp(1.9rem,8vw,3rem); overflow-wrap: anywhere; }
+  .portfolio-hero-roles { font-size: clamp(1.3rem,5.5vw,2rem); min-height: 2.45em; }
+  .portfolio-hero-stone { min-height: 0; height: clamp(230px,76vw,340px); }
+  .portfolio-hero-actions { padding: 0; }
+  .portfolio-hero-buttons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .portfolio-hero-buttons .button1,.portfolio-hero-buttons .button2 { min-height: 46px; padding: .7rem .4rem; font-size: clamp(.76rem,3.2vw,.95rem); }
+}
