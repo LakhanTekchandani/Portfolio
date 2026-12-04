@@ -1,4 +1,6 @@
 import './App.css';
+import './PortfolioPolish.css';
+import RockScroll from './Components/RockScroll';
 import PortfolioVenom from './Components/PortfolioVenom';
 import {BrowserRouter} from 'react-router-dom';
 import {Routes,Route} from 'react-router-dom';
@@ -17,6 +19,7 @@ function App() {
    <>
    <BrowserRouter>
    <ScrollToTop />
+   <RockScroll />
    <Routes>
     <Route path='/' element={<Home/>}/>
     <Route path='/about' element={<About/>}/>

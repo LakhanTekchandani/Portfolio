@@ -35,7 +35,7 @@ export default function PortfolioVenom() {
           const rect = el.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
           active.current = el;
-          setTarget({ el, width: rect.width, height: rect.height, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+          setTarget({ el, nav: Boolean(el.closest('.liquid-nav')), width: rect.width, height: rect.height, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
         }
       } else if (active.current) {
         const rect = active.current.getBoundingClientRect();
@@ -77,11 +77,11 @@ export default function PortfolioVenom() {
   if (!target) return null;
   const width = Math.ceil(target.width + 240), height = Math.ceil(target.height + 240);
   return (
-    <div ref={layer} className="portfolio-venom-layer" aria-hidden="true" inert
+    <div ref={layer} className={target.nav ? "portfolio-venom-layer venom-nav-layer" : "portfolio-venom-layer"} aria-hidden="true" inert
       style={{ left: target.x - width / 2, top: target.y - height / 2, width, height }}>
       <VenomButton label="" size={Math.max(24, Math.round(target.height))} background="transparent"
-        gooColor="#101804" cursor="native" autoplay={false} strands={4} reach={75}
-        advanced={{ sense: 105, release: 115, shine: '#3FFF00', shadow: 0, gloveScale: 100, spikes: 65 }}
+        gooColor={target.nav ? '#3FFF00' : '#101804'} cursor="native" autoplay={false} strands={4} reach={75}
+        advanced={{ sense: 105, release: 115, shine: target.nav ? '#E5FFD9' : '#3FFF00', shadow: 0, gloveScale: 100, spikes: 65, strandWidth: target.nav ? 150 : 110 }}
         font={{ width: target.width, padding: 0, minWidth: 0, maxWidth: 'none' }}
         style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }} />
     </div>

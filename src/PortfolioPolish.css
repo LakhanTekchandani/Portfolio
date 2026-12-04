@@ -1,0 +1,55 @@
+/* Batch 2 — clean basalt / neon styling. No changes to the hero stone renderer. */
+.liquid-nav { background: #161916; border-color: #303830; box-shadow: 0 8px 22px #0002; }
+.liquid-nav-inner { background: linear-gradient(115deg,#202520,#101210 65%); }
+.liquid-nav-link.active,.liquid-nav-mobile-link.active { background: #253525; color: #3FFF00; border-color: #3FFF00; }
+.liquid-glass-cta { background: #3FFF00; color: #111; border-color: #3FFF00; box-shadow: none; }
+.liquid-glass-cta:hover,.liquid-glass-cta.active { background: #fff; color: #111; }
+.liquid-nav-link:hover,.liquid-nav-mobile-link:hover { color: #3FFF00; background: #ffffff12; }
+.section2,.section3,.section4 { min-height: 0; margin: 0 auto; padding: clamp(56px,8vw,112px) clamp(20px,5vw,76px); }
+.section2 { border-top: 1px solid #e8e8e8; }
+.heading2 { padding-top: 0; }
+.projects-grid,.pro-sec2 { grid-template-areas: none; grid-template-columns: repeat(2,minmax(0,540px)); gap: clamp(18px,3vw,36px); align-items: stretch; }
+.projects-grid { margin-top: clamp(28px,5vw,60px); }
+.pro-sec2 { padding-inline: clamp(20px,5vw,76px); }
+.project-card { width: 100%; max-width: none; padding: 12px; border: 1px solid #dedede; border-radius: 16px; background: #fff; box-shadow: 0 6px 22px #00000009; backdrop-filter: none; }
+.project-card:hover { border-color: #176b00; box-shadow: 0 12px 28px #00000012; }
+.project-card img { height: auto; aspect-ratio: 16/9; border-radius: 9px; border: 1px solid #e7e7e7; object-position: top; }
+.project-content { padding: 18px 8px 8px; }
+.project-content p { min-height: 0; color: #444; }
+.project-buttons { flex-wrap: wrap; gap: 8px; }
+.project-buttons a { border-radius: 999px; }
+.section3 { border-block: 1px solid #eee; background: #fafafa; }
+.marquee-wrapper { margin-top: clamp(24px,4vw,48px); }
+.inner-box { min-height: 0; max-width: 1100px; padding: clamp(30px,6vw,80px); border-radius: 18px; box-shadow: none; border: 1px solid #ddd; background: #fafafa; }
+.inner-but { margin-top: 2rem; }
+.contact-card,.about-profile-card,.about-stat-card,.about-interest-card,.about-tech-card,.resume-preview-card,.resume-download-panel,.resume-stat-pill,.resume-feature-item { border: 1px solid #ddd; border-radius: 16px; background: #fff; box-shadow: 0 5px 18px #00000008; }
+.contact-card:hover,.about-profile-card:hover,.about-interest-card:hover,.about-tech-card:hover { border-color: #176b00; box-shadow: 0 8px 22px #00000010; }
+.form-control { border-color: #bdbdbd; }
+.info-item,.resume-feature-item { background: #f8f8f8; }
+.foot-main { margin-top: 0; padding-block: clamp(32px,5vw,64px); }
+.copy-right { margin-top: 2rem; border-top: 1px solid #eee; }
+@media (max-width: 700px) {
+  .projects-grid,.pro-sec2 { grid-template-columns: minmax(0,540px); }
+  .project-card { width: 100%; }
+  .section2,.section3,.section4 { padding-inline: 20px; }
+}
+/* Fractured, diagonal masks inspired by the hero's rock facets.
+   Applied only below the fold, once per route, and independent of existing transforms. */
+.rock-reveal { --rock-delay: 0ms; }
+.rock-reveal.rock-heading:not(.rock-revealed) { clip-path: polygon(0 100%, 25% 100%, 52% 100%, 76% 100%, 100% 100%, 100% 100%, 0 100%); }
+.rock-reveal.rock-panel:not(.rock-revealed) { opacity: .15; clip-path: polygon(0 17%, 30% 8%, 64% 20%, 100% 0, 100% 70%, 73% 85%, 40% 75%, 0 100%); }
+.rock-reveal.rock-heading.rock-revealed { animation: basalt-heading .7s cubic-bezier(.22,.8,.24,1) both; animation-delay: var(--rock-delay); }
+.rock-reveal.rock-panel.rock-revealed { animation: basalt-panel .85s cubic-bezier(.22,.8,.24,1) both; animation-delay: var(--rock-delay); }
+@keyframes basalt-heading {
+  from { clip-path: polygon(0 100%,25% 100%,52% 100%,76% 100%,100% 100%,100% 100%,0 100%); }
+  55% { clip-path: polygon(0 24%,25% 0,52% 32%,76% 5%,100% 20%,100% 100%,0 100%); }
+  to { clip-path: polygon(0 0,25% 0,52% 0,76% 0,100% 0,100% 100%,0 100%); }
+}
+@keyframes basalt-panel {
+  from { opacity: .15; clip-path: polygon(0 17%,30% 8%,64% 20%,100% 0,100% 70%,73% 85%,40% 75%,0 100%); }
+  to { opacity: 1; clip-path: polygon(0 0,30% 0,64% 0,100% 0,100% 100%,73% 100%,40% 100%,0 100%); }
+}
+.rock-revealed:focus-within,.rock-reveal:focus-within { animation: none; clip-path: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .rock-reveal,.rock-reveal.rock-revealed { animation: none !important; clip-path: none !important; opacity: 1 !important; }
+}
