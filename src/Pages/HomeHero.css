@@ -131,3 +131,14 @@
 .portfolio-hero-stone { overflow: hidden; background: #fff; }
 @media (min-width: 641px) and (max-width: 1000px) { .portfolio-hero-stone { height: clamp(320px, 55svh, 540px); } }
 @media (max-width: 640px) { .portfolio-hero-stone { height: clamp(270px, 85vw, 360px); } }
+
+/* Tighten the desktop composition without changing the other sections. */
+@media (min-width: 1001px) {
+  .portfolio-hero { padding-inline: clamp(24px, 4vw, 72px); }
+  .portfolio-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, .9fr);
+    gap: clamp(6px, .8vw, 14px);
+  }
+  .portfolio-hero-intro { padding-top: clamp(24px, 6vh, 72px); }
+  .portfolio-hero-actions { padding-bottom: clamp(32px, 7vh, 76px); }
+}

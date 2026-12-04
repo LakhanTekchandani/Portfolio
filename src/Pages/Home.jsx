@@ -53,13 +53,13 @@ const Home = () => {
           </motion.div>
           <div className="portfolio-hero-stone" aria-hidden="true">
             <EmberHusk
-              size={3.7}
+              size={4.1}
               background={{ color: '#FFFFFF', glowColor: '#39FF14', glow: 0 }}
               structure={{ shards: 21, irregularity: 10, thickness: 9 }}
               rock={{ color: '#171512', weathering: 3.5, seam: 4.5 }}
               core={{ color: '#39FF14', hotColor: '#C7FF75', intensity: 6, flow: 5 }}
               crosses={{ count: 0, size: 0, thickness: 5 }}
-              debris={{ count: 38, size: 4.7, spread: 3.2 }}
+              debris={{ count: 57, size: 4.7, spread: 3.2 }}
               beads={5}
               entrance={{ scatter: 6, tumble: 6, stagger: 4 }}
               quality="high"
