@@ -11,7 +11,7 @@ const Contact = () => {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: new URLSearchParams(window.location.search).get('project') ? 'I would like to discuss a '+new URLSearchParams(window.location.search).get('project')+'. ' : ''
   });
   
   const [status, setStatus] = useState({ type: '', message: '' });
