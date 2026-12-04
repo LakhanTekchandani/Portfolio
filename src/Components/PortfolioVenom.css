@@ -1,0 +1,17 @@
+/* Shared decorative Originkit Venom layer. Native controls retain their semantics. */
+.portfolio-venom-layer {
+  position: fixed;
+  z-index: 1100;
+  pointer-events: none !important;
+  isolation: isolate;
+  /* Remove the central button rectangle from the decoration, leaving the original
+     label, focus ring, icon, and click target completely unobstructed. */
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    120px 120px, 120px calc(100% - 120px),
+    calc(100% - 120px) calc(100% - 120px),
+    calc(100% - 120px) 120px, 120px 120px, 0 0);
+}
+.portfolio-venom-layer * { pointer-events: none !important; }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .portfolio-venom-layer { display: none !important; }
+}

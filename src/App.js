@@ -1,4 +1,5 @@
 import './App.css';
+import PortfolioVenom from './Components/PortfolioVenom';
 import {BrowserRouter} from 'react-router-dom';
 import {Routes,Route} from 'react-router-dom';
 import Home from './Pages/Home';
@@ -37,6 +38,7 @@ function App() {
     <Route path='/footer' element={<Footer/>}/>
    </Routes>
    </BrowserRouter>
+   <PortfolioVenom />
    </>
   );
 }
