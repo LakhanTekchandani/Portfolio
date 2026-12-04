@@ -1,7 +1,9 @@
-/* Only the shared footer background is changed. */
+/* Shared footer: stronger particle contrast, without changing content layout. */
 .foot-main.particle-footer{position:relative;isolation:isolate;overflow:hidden;background:#fff}
-.footer-particle-flow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.78;mask-image:linear-gradient(to bottom,transparent 0%,#000 32%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 32%,#000 100%)}
+.footer-particle-flow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:1;mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
 .footer-particle-flow canvas{display:block;width:100%;height:100%;pointer-events:none}
 .particle-footer>.foot-sec,.particle-footer>.copy-right{position:relative;z-index:1}
-.particle-footer>.foot-sec>div,.particle-footer>.copy-right>div{background:radial-gradient(ellipse at center,rgba(255,255,255,.94) 0%,rgba(255,255,255,.76) 65%,transparent 100%);}
-@media(max-width:700px){.footer-particle-flow{opacity:.48}}
+.particle-footer>.foot-sec>div,.particle-footer>.copy-right>div{background:none}
+.particle-footer .foot-name,.particle-footer .links,.particle-footer .foot-desc,.particle-footer .all-links a,.particle-footer .all-links1 a,.particle-footer .copy-text{ text-shadow:0 0 3px #fff,0 0 5px #fff,0 0 8px #fff; }
+.particle-footer .icons a{filter:drop-shadow(0 0 3px #fff)}
+@media(max-width:700px){.footer-particle-flow{opacity:.8}}

@@ -11,30 +11,34 @@ uniform vec2 uPointer;
 uniform float uHover;
 uniform vec2 uViewport;
 varying float vAlpha;
+varying float vDepth;
 void main(){
   vec3 p=position;
   float phase=aSeed*6.2831853;
-  p.y+=sin(p.x*3.8+uTime*.85+phase)*.055;
-  p.z+=cos(p.y*5.0+uTime*.6+phase)*.045;
+  p.y+=sin(p.x*2.8+uTime*1.35+p.z*2.2)*.13;
+  p.z+=cos(p.y*4.0+uTime*.9+phase)*.075;
+  vDepth=clamp((p.z+1.8)/3.6,0.0,1.0);
   vec4 mv=modelViewMatrix*vec4(p,1.0);
   vec4 clip=projectionMatrix*mv;
   vec2 ndc=clip.xy/clip.w;
   vec2 delta=(ndc-uPointer)*vec2(uViewport.x/max(uViewport.y,1.0),1.0);
   float d=length(delta);
-  float influence=exp(-d*d*7.0)*uHover;
+  float influence=exp(-d*d*4.5)*uHover;
   vec2 away=delta/(d+.08);
-  clip.xy+=away*influence*.13*clip.w;
+  clip.xy+=away*influence*.24*clip.w;
   gl_Position=clip;
-  gl_PointSize=clamp(aSize*uDpr*(7.5/max(2.0,-mv.z))*(1.0+influence*.7),1.0,5.0*uDpr);
-  vAlpha=(.20+.62*aSeed)*(.65+.35*sin(uTime*.75+phase)*sin(uTime*.75+phase));
+  gl_PointSize=clamp(aSize*uDpr*(8.8/max(2.0,-mv.z))*(1.0+influence*.65),1.6*uDpr,6.2*uDpr);
+  vAlpha=(.62+.38*aSeed)*(.84+.16*sin(uTime*1.15+phase)*sin(uTime*1.15+phase));
 }
 `;
 const fragmentShader = `
 varying float vAlpha;
+varying float vDepth;
 void main(){
   float r=length(gl_PointCoord-vec2(.5));
-  float edge=1.0-smoothstep(.30,.5,r);
-  gl_FragColor=vec4(0.2470588,1.0,0.0,edge*vAlpha);
+  float edge=1.0-smoothstep(.39,.5,r);
+  vec3 green=mix(vec3(.10,.48,.015),vec3(.2470588,1.0,0.0),smoothstep(.2,.85,vDepth));
+  gl_FragColor=vec4(green,edge*vAlpha);
 }
 `;
 
@@ -55,7 +59,7 @@ export default function FooterParticleFlow(){
     const camera=new THREE.PerspectiveCamera(42,1,.1,50);
     camera.position.set(0,0,7.6);
     const geometry=new THREE.BufferGeometry();
-    const count=media.matches?2300:10000;
+    const count=media.matches?3200:12000;
     const positions=new Float32Array(count*3);
     const seeds=new Float32Array(count);
     const sizes=new Float32Array(count);
@@ -68,7 +72,7 @@ export default function FooterParticleFlow(){
       positions[i*3+1]=y*2.15-1.18;
       positions[i*3+2]=Math.sin(phi)*radial*1.8;
       seeds[i]=Math.random();
-      sizes[i]=.9+Math.pow(Math.random(),2)*2.4;
+      sizes[i]=1.65+Math.pow(Math.random(),2)*2.7;
     }
     geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
     geometry.setAttribute('aSeed',new THREE.BufferAttribute(seeds,1));
@@ -92,8 +96,8 @@ export default function FooterParticleFlow(){
       camera.updateProjectionMatrix();
       // Fit dome to the full footer width and keep its crest below the top edge.
       const halfHeight=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;
-      dome.scale.set(Math.max(.6,halfHeight*camera.aspect/3.5*1.04),halfHeight/2.15*1.3,1);
-      dome.position.y=-halfHeight*.29;
+      dome.scale.set(Math.max(.6,halfHeight*camera.aspect/3.5*1.04),halfHeight/2.15*1.65,1);
+      dome.position.y=-halfHeight*.12;
       renderer.render(scene,camera);
     }
     function tick(now){
@@ -105,7 +109,7 @@ export default function FooterParticleFlow(){
       uniforms.uTime.value=time;
       uniforms.uPointer.value.lerp(target,.12);
       uniforms.uHover.value+=(hover-uniforms.uHover.value)*.10;
-      dome.rotation.y=Math.sin(time*.18)*.12;
+      dome.rotation.y=Math.sin(time*.28)*.19;
       renderer.render(scene,camera);
       frame=requestAnimationFrame(tick);
     }
