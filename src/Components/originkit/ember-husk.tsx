@@ -278,6 +278,7 @@ export interface EmberHuskProps {
     /** Render scale; drop it on a page with several instances */
     quality?: "low" | "medium" | "high"
     style?: CSSProperties
+    scrollFracture?: boolean
 }
 
 /* ---------------------------------------------------------- constants */
@@ -1412,6 +1413,8 @@ interface Piece {
 
 function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
     const containerRef = useRef<HTMLDivElement>(null)
+    const scrollEnabled = useRef(Boolean(props.scrollFracture))
+    scrollEnabled.current = Boolean(props.scrollFracture)
     const paramsRef = useRef<Params>(makeParams(props))
     const q = (paramsRef.current = makeParams(props))
 
@@ -2091,6 +2094,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             }
         }
 
+        let fracture = 0
         const poseSlabs = (restGap: number, repel: number) => {
             for (let i = 0; i < slabMeshes.length; i++) {
                 const piece = slabPieces[i]
@@ -2102,12 +2106,12 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
                 // away from the cursor. Repel picks the mix. The rest gap
                 // is radial whatever happens, or a closed husk would come
                 // apart sideways.
-                const offset = piece.push * (1 - repel) + restGap
+                const offset = piece.push * (1 - repel) + restGap + fracture * (0.55 + (i % 5) * 0.19)
                 mesh.position
                     .copy(piece.home)
                     .addScaledVector(piece.dir, offset)
                     .addScaledVector(piece.lateral, piece.push * repel)
-                mesh.quaternion.setFromAxisAngle(piece.axis, piece.ang)
+                mesh.quaternion.setFromAxisAngle(piece.axis, piece.ang + fracture * piece.tilt * 1.8)
             }
         }
 
@@ -2153,6 +2157,11 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
         const renderFrame = (t: number, dt: number) => {
             const q = paramsRef.current
             applyParams()
+            const hero = scrollEnabled.current ? container.closest('.portfolio-hero') : null
+            const raw = hero && !prefersReduced ? THREE.MathUtils.clamp(-hero.getBoundingClientRect().top / Math.max(1, window.innerHeight * 0.66), 0, 1) : 0
+            fracture = raw * raw * (3 - 2 * raw)
+            // Pull the camera back as the original slabs separate, keeping their shader and texture intact.
+            camera.position.z *= 1 + fracture * 0.52
 
             const wanted = q.response.strength > 0 && over ? 1 : 0
             hoverAmount += (wanted - hoverAmount) * (1 - Math.exp(-dt * 9))
@@ -2217,8 +2226,8 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             const spin = (q.drift.spin / 10) * 0.52
             const bob = (q.drift.bob / 10) * 0.11
             const sway = (q.drift.sway / 10) * 0.17
-            rig.rotation.y = t * spin
-            rig.rotation.z = Math.sin(t * 0.43) * sway
+            rig.rotation.y = t * spin + fracture * 0.9
+            rig.rotation.z = Math.sin(t * 0.43) * sway + fracture * 0.14
             rig.rotation.x = Math.sin(t * 0.31 + 1.1) * sway * 0.6
             rig.position.y = Math.sin(t * 0.6) * bob
             rig.updateMatrixWorld(true)

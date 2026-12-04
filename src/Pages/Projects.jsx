@@ -18,11 +18,12 @@ const Projects = () => {
           full stack products I've built.
         </p>
       </motion.div>
-      <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:1.5}} className="pro-sec2">
+      <motion.div initial={false} className="pro-sec2">
 
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <ProjectCard
             key={project.id}
+            index={index}
             project={project}
           />
         ))}

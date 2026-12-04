@@ -145,3 +145,9 @@
   .portfolio-hero-intro { padding-top: clamp(24px, 6vh, 72px); }
   .portfolio-hero-actions { padding-bottom: clamp(32px, 7vh, 76px); }
 }
+
+/* Desktop fracture runway: the original canvas remains in view while native scrolling drives its slabs. */
+@media (min-width: 1001px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-hero { min-height: 164svh; display: block; }
+  .portfolio-hero-grid { position: sticky; top: clamp(96px, 13vh, 140px); }
+}

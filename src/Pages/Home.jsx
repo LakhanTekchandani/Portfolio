@@ -54,6 +54,7 @@ const Home = () => {
           <div className="portfolio-hero-stone" aria-hidden="true">
             <EmberHusk
               size={4.1}
+              scrollFracture={true}
               background={{ color: '#FFFFFF', glowColor: '#39FF14', glow: 0 }}
               structure={{ shards: 21, irregularity: 10, thickness: 9 }}
               rock={{ color: '#171512', weathering: 3.5, seam: 4.5 }}
@@ -107,9 +108,10 @@ const Home = () => {
       duration: 0.5,
       delay: index * 0.15,
     }}>
-          {projects.slice(0, 4).map((project) => (
+          {projects.slice(0, 4).map((project, index) => (
             <ProjectCard
               key={project.id}
+              index={index}
               project={project}
             />
           ))}
