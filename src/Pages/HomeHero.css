@@ -126,3 +126,8 @@
   .portfolio-hero-stone { min-height: 0; max-height: 60svh; }
   .portfolio-hero-actions { padding-bottom: 20px; }
 }
+
+/* A real sized canvas on desktop, tablet and mobile. */
+.portfolio-hero-stone { overflow: hidden; background: #fff; }
+@media (min-width: 641px) and (max-width: 1000px) { .portfolio-hero-stone { height: clamp(320px, 55svh, 540px); } }
+@media (max-width: 640px) { .portfolio-hero-stone { height: clamp(270px, 85vw, 360px); } }

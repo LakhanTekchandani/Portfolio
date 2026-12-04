@@ -1,5 +1,6 @@
 import React from 'react'
 import './HomeHero.css'
+import EmberHusk from '../Components/originkit/ember-husk.tsx'
 import Navbar from '../Components/Navbar'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from "framer-motion";
@@ -50,8 +51,21 @@ const Home = () => {
               </AnimatePresence>
             </div>
           </motion.div>
-          {/* Reserved for the original Originkit Hero 69 stone. No replacement asset. */}
-          <div className="portfolio-hero-stone" aria-hidden="true" />
+          <div className="portfolio-hero-stone" aria-hidden="true">
+            <EmberHusk
+              size={3.7}
+              background={{ color: '#FFFFFF', glowColor: '#39FF14', glow: 0 }}
+              structure={{ shards: 21, irregularity: 10, thickness: 9 }}
+              rock={{ color: '#171512', weathering: 3.5, seam: 4.5 }}
+              core={{ color: '#39FF14', hotColor: '#C7FF75', intensity: 6, flow: 5 }}
+              crosses={{ count: 0, size: 0, thickness: 5 }}
+              debris={{ count: 38, size: 4.7, spread: 3.2 }}
+              beads={5}
+              entrance={{ scatter: 6, tumble: 6, stagger: 4 }}
+              quality="high"
+              style={{ background: '#fff' }}
+            />
+          </div>
           <motion.div className="portfolio-hero-actions"
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}>
