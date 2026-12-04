@@ -407,7 +407,7 @@ function __OriginkitBase_VenomButton(props: Props) {
         const onCanvas = RenderTarget.current() === RenderTarget.canvas
 
         // ---- WebGL setup ----
-        const gl = glc.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true })
+        const gl = glc.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true, preserveDrawingBuffer: true })
         const shaders: WebGLShader[] = []
         let prog: WebGLProgram | null = null
         let quad: WebGLBuffer | null = null

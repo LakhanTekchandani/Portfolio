@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import VenomButton from './originkit/venom-button';
+import VenomButton from './originkit/venom-button.tsx';
 import './PortfolioVenom.css';
 
 const selector = [
