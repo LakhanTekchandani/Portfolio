@@ -1,48 +1,57 @@
-import React from 'react'
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import { Link } from 'react-router-dom';
-import { motion } from "framer-motion";
+import React, { useState } from 'react';
+import { FaGithub, FaLinkedin, FaEnvelope, FaRegCopy, FaCheck, FaArrowUp, FaArrowRight } from 'react-icons/fa';
+import { NavLink } from 'react-router-dom';
+import './Footer.css';
 
-const Footer = () => {
-    return (
-        
-        
-        
-        <motion.div initial={false} whileInView={{opacity:1, y: 0 }} viewport={{once: true, amount: 0.2 }} transition={{duration: 0.5, delay: 0.15 }} className='foot-main'>
-           <div  className='foot-sec'>
-             <div className='first-cont'>
-                <h1 className='foot-name'>Lakhan</h1>
-                <p className='foot-desc'>Building modern web applications clean design, efficient code and seamless user experiences.</p>
-                <div className='icons'>
-                    <a href="https://github.com/LakhanTekchandani/" target='_blank' rel="noreferrer" className='git-icon'><FaGithub /></a>
-                    <a href="https://www.linkedin.com/in/lakhan-tekchandani-8b8558343/" target='_blank' rel="noreferrer" className='linked-icon'><FaLinkedin /></a>
-                    <a href="mailto:lakhantekchandani400@gmail.com" className='mail-icon'><FaEnvelope /></a>
-                </div>
-            </div>
-            <div>
-                <h1 className='links'>Quick Links</h1>
-                <div className='all-links'>
-                    <Link to="/" className='link'>Home</Link>
-                    <Link to="/about" className='link'>About</Link>
-                    <Link to="/projects" className='link'>Projects</Link>
-                    <Link to="/contact" className='link'>Contact</Link>
-                    <Link to="/resume" className='link'>Resume</Link>
-                </div>
-            </div>
-            <div>
-                <h1 className='links'>Let's Contact</h1>
-                <div className='all-links1'>
-                    <a href="mailto:lakhantekchandani400@gmail.com" className='link1'>lakhantekchandani400@gmail.com</a>
-                </div>
-            </div>
-           </div>
-            <div className='copy-right'>
-              <div><p className='copy-text'>@ 2026 Lakhan Tekchandani.</p></div>
-              <div><p className='copy-text'>Crafted with React, Framer Motion & Modern Web Technologies. </p></div>
-            </div>
-        </motion.div>
+const email = 'lakhantekchandani400@gmail.com';
+const links = [['Home','/'],['About','/about'],['Projects','/projects'],['Contact','/contact'],['Resume','/resume']];
 
-    )
+export default function Footer() {
+  const [copyStatus, setCopyStatus] = useState('');
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus('Email copied');
+    } catch {
+      setCopyStatus('Unable to copy. Please select the address manually.');
+    }
+  }
+  function backToTop() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+  }
+  return (
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <div className="site-footer-grid">
+          <section className="site-footer-brand">
+            <h2>Lakhan</h2>
+            <p>Building modern web applications clean design, efficient code and seamless user experiences.</p>
+            <div className="site-footer-socials">
+              <a href="https://github.com/LakhanTekchandani/" target="_blank" rel="noopener noreferrer" className="git-icon" aria-label="GitHub"><FaGithub aria-hidden="true"/></a>
+              <a href="https://www.linkedin.com/in/lakhan-tekchandani-8b8558343/" target="_blank" rel="noopener noreferrer" className="linked-icon" aria-label="LinkedIn"><FaLinkedin aria-hidden="true"/></a>
+              <a href={'mailto:'+email} className="mail-icon" aria-label="Email"><FaEnvelope aria-hidden="true"/></a>
+            </div>
+          </section>
+          <nav className="site-footer-nav" aria-label="Footer navigation">
+            <h2>Quick Links</h2>
+            <div className="site-footer-links">
+              {links.map(([label,path])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>'site-footer-link'+(isActive?' is-active':'')}><span>{label}</span><FaArrowRight aria-hidden="true"/></NavLink>)}
+            </div>
+          </nav>
+          <section className="site-footer-contact">
+            <h2>Let's Contact</h2>
+            <a className="site-footer-email" href={'mailto:'+email}>{email}</a>
+            <button className="site-footer-pill" type="button" onClick={copyEmail}>{copyStatus==='Email copied'?<FaCheck aria-hidden="true"/>:<FaRegCopy aria-hidden="true"/>}{copyStatus==='Email copied'?'Copied!':'Copy Email'}</button>
+            <p className="site-footer-status" role="status">{copyStatus}</p>
+          </section>
+        </div>
+        <div className="site-footer-bottom">
+          <p>© 2026 Lakhan Tekchandani.</p>
+          <p>Crafted with React, Framer Motion &amp; Modern Web Technologies.</p>
+          <button className="site-footer-pill site-footer-top" type="button" onClick={backToTop}>Back to Top <FaArrowUp aria-hidden="true"/></button>
+        </div>
+      </div>
+    </footer>
+  );
 }
-
-export default Footer
