@@ -1,2 +1,23 @@
-/* One original Ember Husk renderer. The slot preserves the existing hero grid. */
-.stone-journey-layer{position:fixed;left:0;top:0;width:1px;height:1px;z-index:1;visibility:hidden;opacity:0;pointer-events:none;transform-origin:center;overflow:hidden;contain:layout paint;will-change:transform;isolation:isolate;background:#fff}
+/* Reserved story stages: the original WebGL canvas never occupies a content column. */
+.stone-journey-layer{position:fixed;left:0;top:0;width:1px;height:1px;z-index:1;visibility:hidden;pointer-events:none;transform-origin:center;overflow:hidden;contain:layout paint;will-change:transform;isolation:isolate;background:#fff}
+.journey-chapter{width:100%;min-width:0}
+.journey-content{min-width:0}
+.journey-stage,.journey-bridge{display:none}
+@media(min-width:1200px) and (min-height:620px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .journey-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,32%);gap:clamp(24px,3vw,52px);max-width:1680px;margin:0 auto;padding-inline:clamp(30px,4vw,72px);align-items:stretch}
+ .journey-chapter.journey-left{grid-template-columns:minmax(340px,32%) minmax(0,1fr)}
+ .journey-left .journey-content{grid-column:2;grid-row:1}
+ .journey-left .journey-stage{grid-column:1;grid-row:1}
+ .journey-stage{display:block;min-width:0;min-height:65svh;position:relative}
+ .journey-bridge{display:block;height:clamp(470px,70svh,680px);max-width:1680px;margin:auto}
+ .journey-content .section2,.journey-content .interactive-tech,.journey-content .interactive-invitation{padding-inline:0;margin-inline:0;border:0;min-width:0}
+ .journey-content .heading2,.journey-content .text2,.journey-content .description2{text-align:left}
+ .journey-content .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;justify-content:stretch}
+ .journey-content .interactive-section-header{align-items:flex-start;flex-direction:column;gap:14px}
+ .journey-content .interactive-section-header h2{font-size:clamp(2.5rem,4vw,4rem)}
+ .journey-content .tech-explorer-layout{grid-template-columns:minmax(0,1fr)}
+ .journey-content .tech-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .journey-content .tech-detail{min-height:240px}
+ .journey-content .invitation-surface{grid-template-columns:minmax(0,1fr);padding:clamp(26px,4vw,54px);gap:24px}
+ .journey-content .invitation-copy h2{font-size:clamp(2.8rem,4vw,4.5rem)}
+}

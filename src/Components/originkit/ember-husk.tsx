@@ -1442,7 +1442,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
         const p0 = paramsRef.current
         const dprCap = p0.quality === "low" ? 1 : p0.quality === "medium" ? 1.5 : 2
         const compactDevice = window.matchMedia("(max-width: 700px), (pointer: coarse)").matches
-        const pixelCap = (cap: number) => Math.min(window.devicePixelRatio || 1, cap, compactDevice ? 1 : 1.25)
+        const pixelCap = (cap: number) => Math.min(window.devicePixelRatio || 1, cap, compactDevice ? 1 : 1.15)
         renderer.setPixelRatio(pixelCap(dprCap))
         renderer.setClearColor(0x000000, 0)
         renderer.toneMapping = THREE.ACESFilmicToneMapping

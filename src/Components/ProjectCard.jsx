@@ -16,7 +16,7 @@ const details = {
   10: ["Creative branding agency","Brand Website",FaGlobe,["Branding","Visual Design"]]
 };
 
-export default function ProjectCard({project,index=0}) {
+export default function ProjectCard({project,index=0,calmMotion=false}) {
   const anchor=useRef(null);
   const reduced=useReducedMotion();
   const {scrollYProgress}=useScroll({target:anchor,offset:["start end","start 0.38"]});
@@ -34,7 +34,7 @@ export default function ProjectCard({project,index=0}) {
     e.currentTarget.style.setProperty("--pc-y",((e.clientY-rect.top)/rect.height*100)+"%");
   };
   return <div ref={anchor} className="perspective-card-anchor">
-    <motion.article className="project-card showcase-card" onPointerMove={move} style={reduced?{}:{rotateX,rotateY,y,x,scale,transformOrigin:"50% 85%"}}>
+    <motion.article className="project-card showcase-card" onPointerMove={move} style={reduced||calmMotion?{}:{rotateX,rotateY,y,x,scale,transformOrigin:"50% 85%"}}>
       <div className="showcase-preview">
         <div className="showcase-ribbon" aria-hidden="true"/>
         <img src={project.image} alt={project.title+" project preview"} className="project-image" loading="lazy" decoding="async"/>
