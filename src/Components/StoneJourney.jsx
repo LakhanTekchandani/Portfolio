@@ -22,7 +22,7 @@ export default function StoneJourney({children}){
     const anchor=slot.current,canvas=layer.current,root=anchor?.closest('.home-stone-story');
     if(!anchor||!canvas||!root)return;
     const hero=anchor.closest('.portfolio-hero');
-    const media=window.matchMedia('(min-width:1200px) and (min-height:620px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    const media=window.matchMedia('(min-width:1001px) and (prefers-reduced-motion:no-preference)');
     const stages=Array.from(root.querySelectorAll('.journey-stage,.journey-bridge'));
     const rails=Object.fromEntries(Array.from(root.querySelectorAll('.journey-stage')).map(el=>[el.parentElement.dataset.journeyChapter,el]));
     let raf=0,disposed=false,w=0,h=0;
@@ -47,10 +47,26 @@ export default function StoneJourney({children}){
       const s=Math.min(.95,(railWidth-24)/w,(bottom-top-36)/h);
       const railX=side=>side==='hero'?heroX:side==='left'?(left.left+left.right)/2:(right.left+right.right)/2;
       let x=heroX,y=ar.top+ar.height/2,scale=1,clip=ar,fracture=0,turn=0,alpha=1;
-      const active=media.matches&&s>=.4&&left&&right;
+      const active=media.matches&&s>0&&left&&right;
       if(active){
         const entry=stageRects.find(({r})=>r.top<=cy&&r.bottom>cy);
-        if(entry&&entry.el.classList.contains('journey-bridge')){
+        const first=stageRects.find(({el})=>el.dataset.journeyFrom==='hero')?.r;
+        const hs=first?Math.min(s,(first.height-32)/h):s;
+        const half=h*hs/2;
+        if(first&&first.height>0&&first.top<vh&&first.bottom>cy-half){
+          const start=cy-half-8;
+          const travel=Math.max(1,first.height-2*half-16);
+          const p=ease((start-first.top)/travel);
+          const approach=ease((vh-first.top)/Math.max(1,vh-start));
+          x=mix(heroX,railX('right'),p);
+          y=mix(ar.top+ar.height/2,cy,approach);
+          scale=mix(1,hs,approach);
+          fracture=mix(.65,.52,p);
+          turn=scroll/Math.max(1,vh)*1.1;
+          if(p<=0)clip={left:ar.left,right:ar.right,top:Math.min(ar.top,first.top),bottom:first.bottom};
+          else if(p>=1)clip={left:right.left,right:right.right,top:first.top,bottom:right.bottom};
+          else clip=first;
+        }else if(entry&&entry.el.classList.contains('journey-bridge')){
           const {el,r}=entry;
           // Change sides only in the dedicated, content-free transition band.
           const margin=h*s/2+12;

@@ -3,7 +3,7 @@
 .journey-chapter{width:100%;min-width:0}
 .journey-content{min-width:0}
 .journey-stage,.journey-bridge{display:none}
-@media(min-width:1200px) and (min-height:620px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media(min-width:1001px) and (prefers-reduced-motion:no-preference){
  .journey-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,32%);gap:clamp(24px,3vw,52px);max-width:1680px;margin:0 auto;padding-inline:clamp(30px,4vw,72px);align-items:stretch}
  .journey-chapter.journey-left{grid-template-columns:minmax(340px,32%) minmax(0,1fr)}
  .journey-left .journey-content{grid-column:2;grid-row:1}
