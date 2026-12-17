@@ -1,4 +1,3 @@
-import React from 'react';
 import './PortfolioVenom.css';
 
 // The former viewport-level Venom overlay drew a rectangular cutout over
