@@ -1,7 +1,6 @@
 import React from 'react'
 import './HomeHero.css'
 import EmberHusk from '../Components/originkit/ember-husk.tsx'
-import StoneJourney, { JourneyChapter, JourneyBridge } from '../Components/StoneJourney'
 import Navbar from '../Components/Navbar'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,7 +28,7 @@ const Home = () => {
   }, [roles.length]);
   return (
     <>
-    <div className="home-stone-story">
+    <div>
       <Navbar />
       <section className="portfolio-hero" aria-label="Introduction">
         <div className="portfolio-hero-grid">
@@ -50,7 +49,7 @@ const Home = () => {
               </AnimatePresence>
             </div>
           </motion.div>
-          <StoneJourney>
+          <div className="portfolio-hero-stone" aria-hidden="true">
             <EmberHusk
               size={4.1}
               scrollFracture={true}
@@ -65,7 +64,7 @@ const Home = () => {
               quality="high"
               style={{ background: '#fff' }}
             />
-          </StoneJourney>
+          </div>
           <motion.div className="portfolio-hero-actions"
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}>
@@ -77,8 +76,6 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
-      <JourneyBridge from="hero" to="right" />
-      <JourneyChapter side="right" name="projects">
       <div className='section2'>
         <motion.h1 className='heading2'initial={false}
     whileInView={{ opacity: 1, y: 0 }}
@@ -113,7 +110,6 @@ const Home = () => {
             <ProjectCard
               key={project.id}
               index={index}
-              calmMotion
               project={project}
             />
           ))}
@@ -128,11 +124,8 @@ const Home = () => {
           <Link to="/projects" className='button3'>View All Projects →</Link>
         </motion.div>
       </div>
-      </JourneyChapter>
-      <JourneyBridge from="right" to="left" />
-      <JourneyChapter side="left" name="tech"><TechExplorer /></JourneyChapter>
-      <JourneyBridge from="left" to="right" />
-      <JourneyChapter side="right" name="contact"><ProjectInvitation /></JourneyChapter>
+      <TechExplorer />
+      <ProjectInvitation />
       <Footer/>
     </div></>
     
