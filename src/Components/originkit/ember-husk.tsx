@@ -2159,8 +2159,11 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
         const renderFrame = (t: number, dt: number) => {
             const q = paramsRef.current
             applyParams()
+            const journey = scrollEnabled.current ? container.closest<HTMLElement>('[data-stone-journey]') : null
             const hero = scrollEnabled.current ? container.closest('.portfolio-hero') : null
-            const raw = hero && !prefersReduced && !compactDevice && window.innerWidth > 1000 && window.innerHeight >= 620 ? THREE.MathUtils.clamp(-hero.getBoundingClientRect().top / Math.max(1, window.innerHeight * 0.66), 0, 1) : 0
+            const raw = !prefersReduced && !compactDevice && window.innerWidth > 1000 && window.innerHeight >= 620
+                ? THREE.MathUtils.clamp(journey ? Number(journey.dataset.fracture || 0) : hero ? -hero.getBoundingClientRect().top / Math.max(1, window.innerHeight * 0.66) : 0, 0, 1) : 0
+            const journeyTurn = journey && !prefersReduced ? Number(journey.dataset.turn || 0) : 0
             fracture = raw * raw * (3 - 2 * raw)
             // Pull the camera back as the original slabs separate, keeping their shader and texture intact.
             camera.position.z *= 1 + fracture * 0.52
@@ -2228,7 +2231,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             const spin = (q.drift.spin / 10) * 0.52
             const bob = (q.drift.bob / 10) * 0.11
             const sway = (q.drift.sway / 10) * 0.17
-            rig.rotation.y = t * spin + fracture * 0.9
+            rig.rotation.y = t * spin + fracture * 0.9 + journeyTurn
             rig.rotation.z = Math.sin(t * 0.43) * sway + fracture * 0.14
             rig.rotation.x = Math.sin(t * 0.31 + 1.1) * sway * 0.6
             rig.position.y = Math.sin(t * 0.6) * bob
@@ -2331,7 +2334,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
                 renderFrame(FROZEN_TIME, 0)
                 return
             }
-            if (!onScreen || document.hidden) { last = clock.getElapsedTime(); return }
+            if (!onScreen || document.hidden || container.closest('[data-stone-journey]')?.getAttribute('data-stone-visible') === 'false') { last = clock.getElapsedTime(); return }
 
             const t = clock.getElapsedTime()
             if (compactDevice && t - last < 1 / 30) return

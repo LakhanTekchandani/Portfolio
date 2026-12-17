@@ -1,6 +1,7 @@
 import React from 'react'
 import './HomeHero.css'
 import EmberHusk from '../Components/originkit/ember-husk.tsx'
+import StoneJourney from '../Components/StoneJourney'
 import Navbar from '../Components/Navbar'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from "framer-motion";
@@ -49,7 +50,7 @@ const Home = () => {
               </AnimatePresence>
             </div>
           </motion.div>
-          <div className="portfolio-hero-stone" aria-hidden="true">
+          <StoneJourney>
             <EmberHusk
               size={4.1}
               scrollFracture={true}
@@ -64,7 +65,7 @@ const Home = () => {
               quality="high"
               style={{ background: '#fff' }}
             />
-          </div>
+          </StoneJourney>
           <motion.div className="portfolio-hero-actions"
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}>
