@@ -56,3 +56,6 @@ html { overflow-x: clip; }
 @media (prefers-reduced-motion:reduce) {
   .marquee-track,.marquee-track2,.marquee-inner,.marquee-inner2 { animation-play-state: paused !important; }
 }
+
+/* Keep legacy cards rounded; hover effects must not alter their shape. */
+.contact-card,.about-profile-card,.about-stat-card,.about-interest-card,.about-tech-card,.resume-preview-card,.resume-download-panel,.resume-stat-pill,.resume-feature-item,.inner-box{border-radius:22px}

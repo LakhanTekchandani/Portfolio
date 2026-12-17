@@ -76,3 +76,8 @@
 @media(max-width:800px){.career-header{align-items:flex-start;flex-direction:column}.career-resume-grid,.career-contact-grid{grid-template-columns:1fr}.career-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.career-download{grid-row:1}}
 @media(max-width:480px){.career-fields{grid-template-columns:1fr}.career-page{padding-top:110px}.career-toolbar,.career-document-foot{padding:12px}.career-field input,.career-field textarea{font-size:16px}.career-stats button{padding:13px}}
 @media(prefers-reduced-motion:reduce){.career-form-progress div{transition:none}}
+
+.career-page :is(.career-stats button,.career-document,.career-form-panel,.career-download,.career-connect){border-radius:22px;overflow:hidden}
+.career-stats button{transition:background .2s,border-color .2s,box-shadow .2s}
+.career-stats button:hover{border-color:#176b00;box-shadow:0 6px 20px #0000000b}
+@media(prefers-reduced-motion:reduce){.career-stats button{transition:none}}

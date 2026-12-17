@@ -68,3 +68,10 @@
 @media(max-width:850px){.ai-intro,.ai-journey,.ai-skills{grid-template-columns:1fr}.ai-portrait-stage{width:min(100%,420px);margin:auto}.ai-interest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:460px){.ai-about{padding-inline:18px}.ai-stats button{padding:10px}.ai-stats button span{font-size:.72rem}.ai-interest{padding:16px;min-height:175px}.ai-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-interest-detail{padding:16px;gap:12px}}
 @media(prefers-reduced-motion:reduce),(pointer:coarse){.ai-portrait{transform:none;transition:none}}
+
+/* Consistent rounded card silhouette in every interaction state. */
+.ai-about :is(.ai-stats button,.ai-skills-grid button,.ai-journey-list button,.ai-interest){border-radius:22px;overflow:hidden;transition:background .2s,border-color .2s,box-shadow .2s}
+.ai-about :is(.ai-stats button,.ai-skills-grid button,.ai-journey-list button,.ai-interest):hover{box-shadow:0 6px 20px #0000000b}
+.ai-about :is(.ai-journey-detail,.ai-skill-detail,.ai-portrait){border-radius:24px}
+.ai-interest-detail{border-radius:18px}
+@media(prefers-reduced-motion:reduce){.ai-about button{transition:none}}

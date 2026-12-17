@@ -3,7 +3,7 @@ import VenomButton from './originkit/venom-button.tsx';
 import './PortfolioVenom.css';
 
 const selector = [
-  'button:not([disabled])', '.button1', '.button2', '.button3', '.inner-but',
+  'button:not([disabled]):not([aria-pressed]):not(.tech-tile):not(.ai-interest)', '.button1', '.button2', '.button3', '.inner-but',
   '.project-buttons a', '.resume-download-btn', '.liquid-glass-cta',
   '.liquid-nav-link', '.liquid-nav-mobile-link', '.social-circle-link',
   '.git-icon', '.linked-icon', '.mail-icon'
@@ -28,6 +28,12 @@ export default function PortfolioVenom() {
       if (!media.matches || reduced.matches || document.hidden || e.pointerType === 'touch') { if (active.current) clear(); return; }
       point.current = { x: e.clientX, y: e.clientY };
       const el = e.target instanceof Element ? e.target.closest(selector) : null;
+      // Selectable cards are panels, not CTA buttons. Never mount the liquid
+      // decoration on them, and remove any lingering CTA layer immediately.
+      if (e.target instanceof Element && e.target.closest('.ai-stats,.ai-journey-list,.ai-interest-grid,.ai-skills-grid,.ai-filters,.tech-tile-grid,.tech-filters,.career-stats,.career-topics,.invitation-options,.career-zoom')) {
+        if (active.current) clear();
+        return;
+      }
       if (el && !el.matches(':disabled') && !el.closest('[aria-hidden="true"]')) {
         clearTimeout(timeout.current);
         timeout.current = null;

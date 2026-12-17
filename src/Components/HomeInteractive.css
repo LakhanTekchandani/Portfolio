@@ -45,3 +45,6 @@
 @media(max-width:850px){.interactive-section-header{align-items:start;flex-direction:column;gap:16px}.tech-explorer-layout,.invitation-surface{grid-template-columns:1fr}.tech-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tech-detail{min-height:270px}}
 @media(max-width:480px){.tech-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-tile{min-height:100px}.invitation-options{grid-template-columns:1fr}.invitation-surface{padding:26px 20px}.interactive-section-header h2{font-size:2.6rem}}
 @media(prefers-reduced-motion:reduce){.tech-tile{transition:none}.invitation-grid{background:radial-gradient(circle at 75% 30%,#3fff001a,transparent 42%)}}
+
+.interactive-tech .tech-tile,.invitation-options button{border-radius:20px;overflow:hidden}
+.interactive-tech .tech-detail,.invitation-surface{border-radius:24px}
