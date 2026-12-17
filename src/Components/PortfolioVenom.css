@@ -1,19 +1,7 @@
-/* Shared decorative Originkit Venom layer. Native controls retain their semantics. */
-.portfolio-venom-layer {
-  position: fixed;
-  z-index: 1100;
-  pointer-events: none !important;
-  isolation: isolate;
-  /* Remove the central button rectangle from the decoration, leaving the original
-     label, focus ring, icon, and click target completely unobstructed. */
-  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    120px 120px, 120px calc(100% - 120px),
-    calc(100% - 120px) calc(100% - 120px),
-    calc(100% - 120px) 120px, 120px 120px, 0 0);
+/* Radius-aware hover feedback, shared by all routes and native controls. */
+.portfolio-venom-layer{display:none!important}
+@media(hover:hover) and (pointer:fine){
+  :is(.button1,.button2,.button3,.inner-but,.project-buttons a,.resume-download-btn,.career-primary,.career-secondary,.liquid-glass-cta,.liquid-nav-link,.liquid-nav-mobile-link,.site-footer-pill,.site-footer-socials a,.showcase-launch,.social-circle-link):hover{
+    box-shadow:0 0 0 1px #3fff00,0 5px 18px #3fff0030;
+  }
 }
-.portfolio-venom-layer * { pointer-events: none !important; }
-@media (prefers-reduced-motion: reduce), (hover: none) {
-  .portfolio-venom-layer { display: none !important; }
-}
-
-.venom-nav-layer { filter: drop-shadow(0 0 3px rgba(63,255,0,.7)); }

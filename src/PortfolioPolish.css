@@ -59,3 +59,9 @@ html { overflow-x: clip; }
 
 /* Keep legacy cards rounded; hover effects must not alter their shape. */
 .contact-card,.about-profile-card,.about-stat-card,.about-interest-card,.about-tech-card,.resume-preview-card,.resume-download-panel,.resume-stat-pill,.resume-feature-item,.inner-box{border-radius:22px}
+
+/* Final interaction geometry: all cards and controls retain their own shape. */
+:is(.liquid-nav-link,.liquid-nav-mobile-link,.liquid-glass-cta,.button1,.button2,.button3,.inner-but,.project-buttons a,.career-primary,.career-secondary,.resume-download-btn,.site-footer-pill,.ai-filters button,.tech-filters button,.career-topics button){border-radius:999px!important}
+:is(.ai-stats button,.ai-journey-list button,.ai-skills-grid button,.ai-interest,.tech-tile,.invitation-options button,.career-stats button,.contact-card,.about-profile-card,.about-stat-card,.about-interest-card,.about-tech-card,.resume-preview-card,.resume-download-panel,.resume-stat-pill,.resume-feature-item){border-radius:24px!important}
+:is(.project-card,.ai-portrait,.ai-journey-detail,.ai-skill-detail,.tech-detail,.invitation-surface,.career-document,.career-form-panel,.career-download,.career-connect,.inner-box){border-radius:28px!important}
+:is(.site-footer-socials a,.showcase-launch,.career-zoom button,.career-copy,.career-socials a,.career-field input,.career-field textarea,.form-control){border-radius:14px!important}
