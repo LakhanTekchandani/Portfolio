@@ -1442,7 +1442,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
         const p0 = paramsRef.current
         const dprCap = p0.quality === "low" ? 1 : p0.quality === "medium" ? 1.5 : 2
         const compactDevice = window.matchMedia("(max-width: 700px), (pointer: coarse)").matches
-        const pixelCap = (cap: number) => Math.min(window.devicePixelRatio || 1, cap, compactDevice ? 1.25 : 1.75)
+        const pixelCap = (cap: number) => Math.min(window.devicePixelRatio || 1, cap, compactDevice ? 1 : 1.25)
         renderer.setPixelRatio(pixelCap(dprCap))
         renderer.setClearColor(0x000000, 0)
         renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -2166,7 +2166,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             const journeyTurn = journey && !prefersReduced ? Number(journey.dataset.turn || 0) : 0
             fracture = raw * raw * (3 - 2 * raw)
             // Pull the camera back as the original slabs separate, keeping their shader and texture intact.
-            camera.position.z *= 1 + fracture * 0.52
+            camera.position.z = cameraDistance(q.size, aspect) * (1 + fracture * 0.40)
 
             const wanted = q.response.strength > 0 && over ? 1 : 0
             hoverAmount += (wanted - hoverAmount) * (1 - Math.exp(-dt * 9))
@@ -2337,7 +2337,7 @@ function __OriginkitBase_EmberHusk(props: EmberHuskProps) {
             if (!onScreen || document.hidden || container.closest('[data-stone-journey]')?.getAttribute('data-stone-visible') === 'false') { last = clock.getElapsedTime(); return }
 
             const t = clock.getElapsedTime()
-            if (compactDevice && t - last < 1 / 30) return
+            if (t - last < 1 / 45 && compactDevice) return
             const dt = Math.min(0.05, t - last)
             last = t
             renderFrame(t, dt)
